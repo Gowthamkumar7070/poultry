@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #071229;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(11, 94, 215, 0.08), transparent 30%),
+    radial-gradient(circle at 80% 5%, rgba(229, 57, 53, 0.08), transparent 24%),
+    #ffffff;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(11, 94, 215, 0.18);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.premium-text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #f7b731 45%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.glass-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.1));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes featherFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(32px, 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-28px, 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes footprintFade {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  18% { opacity: 0.75; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(18px) scale(0.85); }
+}
+
+@keyframes loaderProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.market-hero {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#082cba 0%,#182cc1 61%,#ed223b 61%,#a80a26 100%);color:white;padding:clamp(105px,10vw,150px) 6vw 70px}
+.market-grid {max-width:1240px;margin:auto;display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+.market-local {color:#ffda75;font-size:1.15rem;font-weight:800;margin-bottom:22px}
+.market-hero h1 {font-size:clamp(54px,6.3vw,100px);font-weight:900;letter-spacing:-.068em;line-height:.94}
+.market-hero h1 em {font-family:Georgia,serif;color:#ffdd81}
+.market-desc {max-width:430px;margin:25px 0;font-size:clamp(17px,1.5vw,23px);line-height:1.45}
+.market-links {display:flex;flex-wrap:wrap;gap:12px}
+.market-links a {display:inline-flex;align-items:center;gap:10px;border-radius:30px;border:1px solid #ffffff99;padding:12px 18px;font-weight:750}
+.market-links a:first-child {background:#ffcf66;color:#171e44;border-color:#ffcf66}
+.shop-banner {background:white;padding:7px;border-radius:8px;box-shadow:10px 12px 0 #19144d;transform:rotate(1deg)}
+.shop-banner img {width:100%;height:auto}
+.hen-track {position:absolute;bottom:6px;left:6%;width:160px;border-bottom:2px dashed #ffffff70}
+.hen-track img {width:43px;animation:hen-stroll 4s ease-in-out 2 alternate}
+@keyframes hen-stroll {0%{transform:translateX(0) rotate(-5deg)}50%{transform:translate(60px,-5px) rotate(5deg)}100%{transform:translateX(116px) rotate(-5deg)}}
+.google-side {position:fixed;right:0;top:52%;writing-mode:vertical-rl;background:#a90c28;color:white;font-weight:750;padding:14px 8px;border-radius:12px 0 0 12px;z-index:40}
+.cut-counter {background:linear-gradient(145deg,#e4edff,#fff5ee)}
+.cut-counter h3 {color:#102e9a}
+.cut-photo::after {content:'';position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 48%,#fff9 50%,transparent 52%);transform:translateX(-120%);pointer-events:none}
+article:hover .cut-photo::after {transition:transform .65s ease;transform:translateX(120%)}
+@media(prefers-reduced-motion:no-preference){
+.shop-banner {animation:banner-in .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes banner-in {from{clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:translateY(14px)}to{clip-path:polygon(0 0,105% 0,105% 105%,0 105%);transform:rotate(1deg)}}
+@supports(animation-timeline:view()){.cut-photo img {animation:cut-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes cut-reveal {from{clip-path:polygon(0 0,38% 0,12% 100%,0 100%)}to{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}}}
+}
+@media(max-width:800px){.market-grid{grid-template-columns:1fr;gap:30px}.shop-banner{max-width:440px}.google-side{position:relative;display:block;top:auto;writing-mode:horizontal-tb;text-align:center;border-radius:0;margin-top:76px;padding:8px}.market-hero{padding-top:40px}.market-links a{padding:10px 15px}}
+
+.running-flock {position:fixed;pointer-events:none;z-index:32;left:2px;top:calc(88px + var(--travel,0) * (100dvh - 240px));opacity:0;transition:opacity .25s}
+.running-flock.moving {opacity:1}
+.running-flock i {display:block;width:62px;aspect-ratio:1;background:url('/images/running-hen.webp') 0 center / 300% 100% no-repeat;filter:drop-shadow(0 2px 2px #21163755)}
+.running-flock i+i {width:38px;margin:-14px 0 0 10px}
+.moving i {animation:running-stride .34s steps(3) infinite}
+@keyframes running-stride {to{background-position:150% center}}
+@media(max-width:700px){.running-flock i{width:38px}.running-flock i+i{width:25px}}
+@media(prefers-reduced-motion:reduce){.running-flock{display:none}}
+
+.farm-stage {margin-top:2rem;overflow:hidden;border-radius:1.5rem}
+.farm-film {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.farm-film figure {position:relative;overflow:hidden;isolation:isolate;background:#102d9c}
+.farm-film img {width:100%;height:clamp(230px,45vh,550px);object-fit:cover}
+.farm-film figcaption {position:absolute;inset:auto 0 0;padding:2.5rem 1.25rem 1rem;color:white;background:linear-gradient(transparent,#08102bd9);font-weight:900;font-size:clamp(24px,4vw,60px);letter-spacing:-.045em}
+.cinematic .farm-film {display:flex;gap:0}
+.cinematic figure {flex:0 0 100%}
+.cinematic img {height:min(65vh,620px)}
+@media(max-width:800px){.farm-film{grid-template-columns:1fr}.farm-film img{height:240px}}
