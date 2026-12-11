@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { ChangeEvent, useState } from 'react';
 import { FiUploadCloud } from 'react-icons/fi';
 import { uploadBusinessImage } from '@/services/uploadService';
@@ -31,7 +32,7 @@ export function ImageUploader() {
         </label>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {images.map((image) => <img key={image} src={image} alt="Uploaded poultry" className="h-48 w-full rounded-2xl object-cover shadow" />)}
+        {images.map((image) => <img key={image} src={imageUrl(image)} alt="Uploaded poultry" className="h-48 w-full rounded-2xl object-cover shadow" />)}
       </div>
     </div>
   );

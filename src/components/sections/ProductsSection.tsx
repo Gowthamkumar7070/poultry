@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { motion } from 'framer-motion';
 import { FiCheckCircle, FiShoppingBag } from 'react-icons/fi';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -16,7 +17,7 @@ export function ProductsSection({ limit }: { limit?: number }) {
           {items.map((product) => (
             <motion.article key={product.id} variants={fadeUp} className="group overflow-hidden rounded-[2rem] border border-slate-100 bg-white shadow-premium transition duration-300 hover:-translate-y-2">
               <div className="cut-photo relative h-72 overflow-hidden bg-soft">
-                <img src={product.image} alt={product.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy" />
+                <img src={imageUrl(product.image)} alt={product.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy" />
                 <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-black text-royal backdrop-blur-xl">{product.availability}</div>
               </div>
               <div className="p-6">

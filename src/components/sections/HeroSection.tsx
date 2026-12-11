@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { Link } from 'react-router-dom';
 import { FiArrowUpRight } from 'react-icons/fi';
 
@@ -10,8 +11,8 @@ export function HeroSection() {
         <p className="market-desc">Chicken and eggs for your kitchen, your business, and your next celebration.</p>
         <div className="market-links"><Link to="/products">Explore products <FiArrowUpRight/></Link><Link to="/contact">Contact the shop →</Link></div>
       </div>
-      <figure className="shop-banner"><img src="/images/shop-banner.jpeg" width="1280" height="1280" alt="Original Vijetha Poultry Center Telugu banner with chicken, eggs and phone number 80967 39826" fetchPriority="high"/></figure>
+      <figure className="shop-banner"><img src={imageUrl('/images/shop-banner.jpeg')} width="1280" height="1280" alt="Original Vijetha Poultry Center Telugu banner with chicken, eggs and phone number 80967 39826" fetchPriority="high"/></figure>
     </div>
-    <div aria-hidden="true" className="hen-track"><img src="/images/walking-hen.svg" alt=""/></div>
+    <div aria-hidden="true" className="hen-track"><img src={imageUrl('/images/walking-hen.svg')} alt=""/></div>
   </section>;
 }

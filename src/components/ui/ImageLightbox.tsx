@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiX } from 'react-icons/fi';
@@ -28,7 +29,7 @@ export function ImageLightbox({ image, onClose }: { image: GalleryImage | null; 
             className="max-h-[90vh] max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <img src={image.src} alt={image.title} className="max-h-[78vh] w-full object-contain" loading="eager" />
+            <img src={imageUrl(image.src)} alt={image.title} className="max-h-[78vh] w-full object-contain" loading="eager" />
             <figcaption className="flex items-center justify-between px-6 py-4">
               <span className="font-bold text-ink">{image.title}</span>
               <span className="rounded-full bg-royal/10 px-3 py-1 text-xs font-bold text-royal">{image.category}</span>

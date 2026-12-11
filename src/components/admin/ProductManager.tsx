@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { FormEvent, useEffect, useState } from 'react';
 import { FiPlus, FiTrash2 } from 'react-icons/fi';
 import { Product } from '@/types';
@@ -50,7 +51,7 @@ export function ProductManager() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {products.map((product) => (
             <div key={product.id} className="flex gap-4 rounded-2xl bg-soft p-3">
-              <img src={product.image} alt={product.name} className="h-20 w-20 rounded-xl object-cover" />
+              <img src={imageUrl(product.image)} alt={product.name} className="h-20 w-20 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-black text-ink">{product.name}</p>
                 <p className="text-xs font-bold text-slate-500">{product.availability}</p>

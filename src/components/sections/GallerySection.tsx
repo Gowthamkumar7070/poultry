@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiMaximize2 } from 'react-icons/fi';
@@ -42,7 +43,7 @@ export function GallerySection({ compact = false }: { compact?: boolean }) {
               viewport={{ once: true }}
               transition={{ delay: index * 0.03 }}
             >
-              <img src={image.src} alt={image.title} loading="lazy" className={`w-full object-cover transition duration-700 group-hover:scale-110 ${index % 3 === 0 ? 'h-96' : index % 3 === 1 ? 'h-72' : 'h-80'}`} />
+              <img src={imageUrl(image.src)} alt={image.title} loading="lazy" className={`w-full object-cover transition duration-700 group-hover:scale-110 ${index % 3 === 0 ? 'h-96' : index % 3 === 1 ? 'h-72' : 'h-80'}`} />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent opacity-0 transition group-hover:opacity-100" />
               <div className="absolute bottom-4 left-4 right-4 flex translate-y-4 items-center justify-between opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 <div>

@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -37,6 +38,6 @@ export function FarmStory() {
     return () => media.revert();
   }, []);
   return <div ref={root} className="farm-stage"><div className="farm-film">{scenes.map(scene =>
-    <figure key={scene.file}><img src={'/images/' + scene.file} alt={scene.alt} loading="lazy"/><figcaption>{scene.label}</figcaption></figure>
+    <figure key={scene.file}><img src={imageUrl(`/images/${scene.file}`)} alt={scene.alt} loading="lazy"/><figcaption>{scene.label}</figcaption></figure>
   )}</div></div>;
 }

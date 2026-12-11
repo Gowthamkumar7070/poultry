@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FiImage, FiLogOut, FiPackage, FiPieChart, FiTrendingUp } from 'react-icons/fi';
@@ -18,7 +19,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-soft">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-white/70 bg-white/80 p-5 shadow-premium backdrop-blur-2xl lg:block">
         <Link to="/" className="flex items-center gap-3 rounded-[1.5rem] bg-ink p-3 text-white">
-          <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white"><img src="/images/logo.jpeg" alt="Logo" className="h-full w-full object-cover" /></span>
+          <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-2xl bg-white"><img src={imageUrl('/images/logo.jpeg')} alt="Logo" className="h-full w-full object-cover" /></span>
           <div>
             <p className="font-black">Admin Panel</p>
             <p className="text-xs text-white/60">Premium Poultry</p>

@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { Link } from 'react-router-dom';
 import { FaFacebookF, FaInstagram, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 import { navLinks, businessInfo } from '@/data/business';
@@ -9,7 +10,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 md:grid-cols-2 lg:grid-cols-4 lg:px-6">
         <div>
           <div className="flex items-center gap-3">
-            <img src="/images/vijetha-telugu.png" width="116" height="56" alt="విజేత పౌల్ట్రీ సెంటర్ — Vijetha Poultry Center" className="h-14 w-auto object-contain" />
+            <img src={imageUrl('/images/vijetha-telugu.png')} width="116" height="56" alt="విజేత పౌల్ట్రీ సెంటర్ — Vijetha Poultry Center" className="h-14 w-auto object-contain" />
             <div>
               <h3 className="text-xl font-black">Vijetha Poultry Center</h3>
               <p className="text-sm text-premiumGold">Fresh Poultry Every Day</p>

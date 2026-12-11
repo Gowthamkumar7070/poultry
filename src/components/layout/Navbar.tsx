@@ -1,3 +1,4 @@
+import { imageUrl } from '@/utils/imageUrl';
 import { Link, NavLink } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-6">
-        <Link to="/" className="group flex items-center gap-3"><img src="/images/vijetha-telugu.png" width="116" height="56" alt="విజేత పౌల్ట్రీ సెంటర్ — Vijetha Poultry Center" className="h-14 w-auto object-contain" /></Link>
+        <Link to="/" className="group flex items-center gap-3"><img src={imageUrl('/images/vijetha-telugu.png')} width="116" height="56" alt="విజేత పౌల్ట్రీ సెంటర్ — Vijetha Poultry Center" className="h-14 w-auto object-contain" /></Link>
 
         <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
