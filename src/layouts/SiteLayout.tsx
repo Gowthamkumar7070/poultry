@@ -1,33 +1,34 @@
-import { RunningFlock } from '@/components/ui/RunningFlock';
-import { Outlet } from 'react-router-dom';
+import { useActiveSection } from '@/hooks/useActiveSection';
+import { useLayoutEffect } from 'react';
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
-import { MouseGlow } from '@/components/ui/MouseGlow';
-import { businessInfo } from '@/data/business';
-import { FaWhatsapp } from 'react-icons/fa';
+import { whatsappLink } from '@/data/business';
 
 export function SiteLayout() {
+  const { pathname, search, hash } = useLocation();
+  const activeSection = useActiveSection(pathname);
+  const navigationType = useNavigationType();
+
+  useLayoutEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, search, hash, navigationType]);
+
   return (
-    <div className="relative min-h-screen">
-      <MouseGlow />
-      <RunningFlock />
-      <Navbar />
-      <a className="google-side" href="https://share.google/QfytO7yG5bsiQrarq" target="_blank" rel="noreferrer">Shop on Google ↗</a>
-      <main className="relative z-10">
-        <Outlet />
-      </main>
+    <>
+      <a href="#main-content" className="skip-link" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+      }}>Skip to content</a>
+      <Navbar key={pathname} active={activeSection} />
+      <main id="main-content" tabIndex={-1}><Outlet /></main>
       <Footer />
-      <MobileBottomNav />
-      <a
-        href={`https://wa.me/${businessInfo.whatsapp}?text=Hello, I would like to ask about chicken and eggs.`}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-24 right-4 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-2xl text-white shadow-2xl transition hover:-translate-y-1 lg:bottom-6"
-        aria-label="WhatsApp"
-      >
-        <FaWhatsapp />
-      </a>
-    </div>
+      <MobileBottomNav active={activeSection} />
+      <a href={`${whatsappLink}?text=${encodeURIComponent('Hello, I would like to ask about chicken and eggs.')}`} target="_blank" rel="noreferrer" className="floating-whatsapp" aria-label="Message Vijetha on WhatsApp"><FaWhatsapp size={26} /></a>
+    </>
   );
 }

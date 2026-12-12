@@ -5,9 +5,7 @@ export function ProductsPage() {
   return (
     <>
       <SEO title="Poultry Products" path="/products" />
-      <div className="pt-20">
-        <ProductsSection />
-      </div>
+      <ProductsSection />
     </>
   );
 }

@@ -1,17 +1,10 @@
-import { ReactNode } from 'react';
-import { motion } from 'framer-motion';
-import { fadeUp } from '@/animations/variants';
+import { ReactNode, useRef } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { once: true, amount: 'some' });
+  const reduced = useReducedMotion();
+
+  return <div ref={ref} className={className} data-revealed={visible && !reduced ? '' : undefined}>{children}</div>;
 }

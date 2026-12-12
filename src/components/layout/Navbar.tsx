@@ -1,78 +1,36 @@
-import { imageUrl } from '@/utils/imageUrl';
-import { Link, NavLink } from 'react-router-dom';
-import { FiMenu, FiX } from 'react-icons/fi';
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { navLinks } from '@/data/business';
-import { useScrollPosition } from '@/hooks/useScrollPosition';
+import { useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, Phone, X } from 'lucide-react';
+import { Brand } from '@/components/ui/Brand';
+import { navLinks, phoneLink } from '@/data/business';
 
-import { classNames } from '@/utils/format';
-
-export function Navbar() {
-  const isScrolled = useScrollPosition(28);
+export function Navbar({ active }: { active: string }) {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const navClass = ({ isActive }: { isActive: boolean }) =>
-    classNames(
-      'relative rounded-full px-3 py-2 text-sm font-bold transition',
-      isScrolled ? 'text-ink hover:text-royal' : 'text-white/85 hover:text-white',
-      isActive && (isScrolled ? 'bg-royal/10 text-royal' : 'bg-white/15 text-white'),
-    );
+  const links = navLinks.map(({ href, label }) => (
+    <Link key={href} to={href} aria-current={active === href ? pathname === href ? 'page' : 'location' : undefined} onClick={() => setOpen(false)}>{label}</Link>
+  ));
 
   return (
-    <header
-      className={classNames(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-        isScrolled ? 'bg-white/95 shadow-lg shadow-royal/10 backdrop-blur-2xl' : 'bg-[#102d9c]',
-      )}
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 lg:px-6">
-        <Link to="/" className="group flex items-center gap-3"><img src={imageUrl('/images/vijetha-telugu.png')} width="116" height="56" alt="విజేత పౌల్ట్రీ సెంటర్ — Vijetha Poultry Center" className="h-14 w-auto object-contain" /></Link>
-
-        <div className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
-            <NavLink key={link.href} to={link.href} className={navClass}>
-              {link.label}
-            </NavLink>
-          ))}
-        </div>
-
-        
-
-        <button
-          onClick={() => setOpen((value) => !value)}
-          className={classNames('rounded-full p-3 lg:hidden', isScrolled ? 'bg-ink text-white' : 'bg-white/15 text-white backdrop-blur-xl')}
-          aria-label="Open navigation"
-        >
-          {open ? <FiX /> : <FiMenu />}
+    <header className="site-header" onKeyDown={(event) => {
+      if (open && event.key === 'Escape') {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="shell header-inner">
+        <Link to="/" onClick={() => setOpen(false)}><Brand /></Link>
+        <nav className="desktop-nav" aria-label="Main navigation">{links}</nav>
+        <a className="header-call" href={phoneLink}><Phone size={16} /> Call the Shop</a>
+        <button ref={menuButton} className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation">
+          {open ? <X size={23} /> : <Menu size={23} />}
         </button>
-      </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="mx-4 mb-4 rounded-[2rem] border border-white/60 bg-white/95 p-4 shadow-premium backdrop-blur-2xl lg:hidden"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-          >
-            <div className="grid gap-1">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.href}
-                  to={link.href}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    classNames('rounded-2xl px-4 py-3 font-bold transition', isActive ? 'bg-royal text-white' : 'text-ink hover:bg-soft')
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
+      <div id="mobile-navigation" className={`mobile-menu ${open ? 'is-open' : ''}`}>
+        <nav className="shell" aria-label="Mobile menu">{links}</nav>
+      </div>
     </header>
   );
 }

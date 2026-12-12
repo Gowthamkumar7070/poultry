@@ -5,7 +5,7 @@ export function FarmPage() {
   return (
     <>
       <SEO title="Poultry Farm" path="/poultry-farm" />
-      <div className="pt-20"><FarmSection /></div>
+      <FarmSection />
     </>
   );
 }

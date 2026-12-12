@@ -1,28 +1,11 @@
-const feathers = Array.from({ length: 12 }, (_, index) => ({
-  id: index,
-  left: `${(index * 17) % 95}%`,
-  delay: `${index * 0.45}s`,
-  duration: `${6 + (index % 5)}s`,
-  size: 14 + (index % 4) * 6,
-}));
-
 export function FloatingFeathers({ subtle = false }: { subtle?: boolean }) {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {feathers.map((feather) => (
-        <span
-          key={feather.id}
-          className="absolute select-none text-premiumGold/60 blur-[0.2px]"
-          style={{
-            left: feather.left,
-            top: '-8%',
-            fontSize: feather.size,
-            animation: `featherFall ${feather.duration} linear ${feather.delay} infinite`,
-            opacity: subtle ? 0.28 : 0.55,
-          }}
-        >
-          🪶
-        </span>
+    <div className={`feathers ${subtle ? 'feathers-subtle' : ''}`} aria-hidden="true">
+      {[0, 1, 2].map((index) => (
+        <svg key={index} viewBox="0 0 72 92">
+          <path d="M8 82C6 57 26 19 64 5c2 34-10 65-46 71L8 82Z" fill="currentColor" />
+          <path d="M5 89 51 26M22 65l1-15m9 3 17-6m-8-6 2-13" fill="none" stroke="#b5c9e5" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
       ))}
     </div>
   );

@@ -9,9 +9,8 @@ export function businessJsonLd() {
     name: businessInfo.name,
     image: `${siteUrl}/images/vijetha-telugu.png`,
     telephone: businessInfo.phone,
-    address: businessInfo.address,
+    address: businessInfo.address || undefined,
     openingHours: 'Mo-Su 06:00-21:30',
-    priceRange: '₹₹',
     servesCuisine: 'Poultry, Chicken, Eggs',
     url: siteUrl,
   };

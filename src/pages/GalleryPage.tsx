@@ -5,7 +5,7 @@ export function GalleryPage() {
   return (
     <>
       <SEO title="Gallery" path="/gallery" />
-      <div className="pt-20"><GallerySection /></div>
+      <GallerySection />
     </>
   );
 }

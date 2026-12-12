@@ -1,56 +1,55 @@
 import { FormEvent, useState } from 'react';
-import { FiClock, FiMapPin, FiPhone, FiSend } from 'react-icons/fi';
+import { ArrowUpRight, Clock, MapPin, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { useSearchParams } from 'react-router-dom';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { businessInfo } from '@/data/business';
+import { Reveal } from '@/components/ui/Reveal';
+import { businessInfo, googleMapsLocation, phoneLink, whatsappLink } from '@/data/business';
+import { products } from '@/data/products';
 
 export function ContactSection() {
-  const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent) => {
+  const [search] = useSearchParams();
+  const product = products.find((item) => item.id === search.get('product'));
+  const [preparedLink, setPreparedLink] = useState('');
+
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
-  };
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name')).trim();
+    const phone = String(data.get('phone')).trim();
+    const message = String(data.get('message')).trim();
+    const text = `Hello Vijetha Poultry Center, I'm ${name}.\nPhone: ${phone}\n\n${message}`;
+    setPreparedLink(`${whatsappLink}?text=${encodeURIComponent(text)}`);
+  }
 
   return (
-    <section className="bg-soft py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-4 lg:px-6">
-        <SectionHeader eyebrow="Contact" title="Order fresh poultry in one tap" description="Phone, WhatsApp, map, hours, call button and a modern contact form ready for production integration." />
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="grid gap-5">
-            {[
-              { label: 'Phone', value: businessInfo.phone, icon: FiPhone, href: `tel:${businessInfo.phone}` },
-              { label: 'WhatsApp', value: 'Instant ordering available', icon: FaWhatsapp, href: `https://wa.me/${businessInfo.whatsapp}` },
-              { label: 'Address', value: businessInfo.address, icon: FiMapPin },
-              { label: 'Business Hours', value: businessInfo.hours, icon: FiClock },
-            ].map(({ label, value, icon: Icon, href }) => (
-              <a key={label} href={href || '#'} className="rounded-[2rem] border border-white/80 bg-white p-6 shadow-premium transition hover:-translate-y-1">
-                <div className="flex gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-royal/10 text-xl text-royal"><Icon /></span>
-                  <div>
-                    <p className="text-sm font-bold text-slate-500">{label}</p>
-                    <p className="mt-1 font-black text-ink">{value}</p>
-                  </div>
-                </div>
-              </a>
-            ))}
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${businessInfo.phone}`} className="inline-flex w-full items-center justify-center rounded-full bg-royal px-6 py-3 text-sm font-black text-white shadow-premium transition hover:-translate-y-1">Call Now</a>
-              <a href={`https://wa.me/${businessInfo.whatsapp}?text=Hi, I want to order chicken.`} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-black text-white shadow-premium transition hover:-translate-y-1"><FaWhatsapp /> WhatsApp</a>
+    <section id="contact" className="section contact-section" data-section="/contact">
+      <div className="shell">
+        <SectionHeader eyebrow="Contact Us" title={<>Let’s Talk <em>Poultry</em></>} description="Call, message us or tell us what you need for your next order." align="left" />
+        <div className="contact-layout">
+          <Reveal className="contact-details">
+            <div className="contact-grid">
+              <a className="contact-card" href={phoneLink}><span className="icon-tile tone-0"><Phone size={20} /></span><strong>Phone</strong><span>{businessInfo.phone}</span></a>
+              <a className="contact-card" href={whatsappLink} target="_blank" rel="noreferrer"><span className="icon-tile tone-2"><FaWhatsapp size={20} /></span><strong>WhatsApp</strong><span>Message the shop</span></a>
+              <a className="contact-card" href={googleMapsLocation} target="_blank" rel="noreferrer"><span className="icon-tile tone-1"><MapPin size={20} /></span><strong>Store Location</strong><span>{businessInfo.address || 'Get directions on Google Maps'}</span></a>
+              <div className="contact-card"><span className="icon-tile tone-3"><Clock size={20} /></span><strong>Business Hours</strong><span>{businessInfo.hours}</span></div>
             </div>
-          </div>
-
-          <div className="overflow-hidden rounded-[2rem] bg-white shadow-premium">
-            <iframe src={businessInfo.mapEmbedUrl} loading="lazy" className="h-72 w-full border-0" title="Google Maps" />
-            <form onSubmit={submit} className="grid gap-4 p-6 md:p-8">
-              <div className="grid gap-4 md:grid-cols-2">
-                <input required placeholder="Your name" className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10" />
-                <input required placeholder="Phone number" className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10" />
+            <div className="actions"><a href={phoneLink} className="cta blue"><Phone size={17} /> Call Now</a><a href={whatsappLink} className="cta green" target="_blank" rel="noreferrer"><FaWhatsapp size={18} /> WhatsApp</a></div>
+            {businessInfo.mapEmbedUrl && <iframe src={businessInfo.mapEmbedUrl} loading="lazy" title="Vijetha Poultry Center on Google Maps" />}
+          </Reveal>
+          <Reveal>
+            <form className="enquiry" onSubmit={submit} onChange={() => setPreparedLink('')}>
+              <h3>Send an Enquiry</h3>
+              <p>Prepare your message here, then send it in WhatsApp.</p>
+              <div className="form-row">
+                <label>Your name<input name="name" autoComplete="name" required pattern={'.*\\S.*'} maxLength={100} /></label>
+                <label>Phone number<input name="phone" type="tel" autoComplete="tel" required pattern={String.raw`\+?[0-9][0-9\s\-]{6,18}[0-9]`} title="Enter a phone number with at least eight digits." /></label>
               </div>
-              <textarea required placeholder="Tell us what you need today" rows={4} className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10" />
-              <button className="inline-flex items-center justify-center gap-2 rounded-full bg-royal px-6 py-3 font-black text-white shadow-premium transition hover:-translate-y-1"><FiSend /> Send Enquiry</button>
-              {sent && <p className="rounded-2xl bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-700">Thanks! This demo form is ready to connect to Supabase Edge Functions, Formspree or your CRM.</p>}
+              <label>What do you need?<textarea name="message" rows={4} required maxLength={500} defaultValue={product ? `I’d like to enquire about ${product.name}.` : ''} onInput={(event) => event.currentTarget.setCustomValidity(event.currentTarget.value.trim() ? '' : 'Enter a message for the shop.')} /></label>
+              <button className="cta blue" type="submit"><FaWhatsapp size={18} /> Prepare WhatsApp Enquiry</button>
+              {preparedLink && <p role="status" className="enquiry-result">Your message is ready. <a href={preparedLink} target="_blank" rel="noreferrer">Open WhatsApp to send <ArrowUpRight size={15} /></a></p>}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
