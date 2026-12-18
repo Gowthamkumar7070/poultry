@@ -1,49 +1,203 @@
-import { ArrowUpRight, BadgeCheck, House, Phone, ShieldCheck, ShoppingBasket } from 'lucide-react';
+import { Viewer } from '@/scene/Viewer';
+import { useShop } from '@/shop/useShop';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Sunrise, Play, Pause } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FloatingFeathers } from '@/components/ui/FloatingFeathers';
+import { businessInfo, whatsappLink } from '@/data/business';
+import { useSwipe } from '@/hooks/useSwipe';
 import { imageUrl } from '@/utils/imageUrl';
+import { HenParade, HatchingEgg } from '@/components/ui/HenParade';
+import { ShopHighlights } from './ShopHighlights';
 
-const qualities = [
-  { title: 'Farm Fresh', icon: House },
-  { title: 'Hygienic Process', icon: ShieldCheck },
-  { title: 'Best Quality', icon: BadgeCheck },
+const slides = [
+  {
+    photo: 'pasture',
+    width: 1909,
+    alt: 'A white hen in the morning sun',
+    title: 'Fresh Poultry,',
+    accent: 'Every Day.',
+    description: 'Live chicken, fresh cuts and eggs for homes, restaurants and wholesale customers.',
+    action: 'Explore Products',
+    link: '/products',
+    note: 'Farm fresh!',
+  },
+  {
+    photo: 'basket',
+    width: 1942,
+    alt: 'A basket of brown and cream eggs',
+    title: 'Farm Eggs,',
+    accent: 'By the Tray.',
+    description: 'Pick up a few eggs for breakfast or ask the shop about trays for your kitchen.',
+    action: 'Explore Eggs',
+    link: '/products#eggs',
+    note: 'Fresh eggs!',
+  },
+  {
+    photo: 'fillets',
+    width: 1942,
+    alt: 'Fresh chicken fillets with lemon and rosemary on a wooden board',
+    title: 'Chicken Cuts,',
+    accent: 'Your Way.',
+    description: 'Choose curry pieces, boneless cuts for biryani or tender breast fillets.',
+    action: 'Explore Cuts',
+    link: '/products#cut-guide',
+    note: 'Freshly cut!',
+  },
 ];
 
 export function HeroSection() {
+  const { t, te } = useShop();
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const section = useRef<HTMLElement>(null);
+  const visible = useInView(section, { amount: 0.3 });
+  const slide = slides[current];
+
+  useEffect(() => {
+    if (!playing || !visible) return;
+    const timer = window.setInterval(() => {
+      if (!document.querySelector('dialog[open]') && !document.hidden)
+        setCurrent((previous) => (previous + 1) % slides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [current, playing, visible]);
+
+  function selectSlide(index: number) {
+    setPlaying(false);
+    setCurrent(index);
+  }
+  const step = (by: number) => selectSlide((current + by + slides.length) % slides.length);
+  const swipe = useSwipe(step);
+
   return (
-    <section id="home" className="hero" data-section="/">
-      <FloatingFeathers />
-      <div className="shell hero-layout">
-        <div className="hero-copy">
-          <p className="eyebrow">Premium Quality Poultry</p>
-          <h1><span>Fresh</span> <em>Poultry</em><br />Every Day</h1>
-          <p className="hero-description">Fresh live chicken, quality meat and eggs for households, restaurants and wholesale customers.</p>
-          <div className="actions hero-actions">
-            <Link className="cta blue" to="/products"><ShoppingBasket size={18} /> Explore Products <ArrowUpRight size={16} /></Link>
-            <Link className="cta red" to="/contact"><Phone size={17} /> Contact Us</Link>
-          </div>
-          <ul className="hero-qualities">
-            {qualities.map(({ icon: Icon, title }) => <li key={title}><Icon size={20} />{title}</li>)}
-          </ul>
+    <div data-section="/">
+      <section
+        ref={section}
+        id="home"
+        className="hero"
+        aria-label="Poultry highlights"
+        aria-roledescription="carousel"
+        {...swipe}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') step(-1);
+          if (event.key === 'ArrowRight') step(1);
+        }}
+      >
+        <div className="hero-photos">
+          {slides.map(({ photo, alt, width }, index) => (
+            <picture
+              key={photo}
+              aria-hidden={index !== current}
+              className={index === current ? 'is-active' : undefined}
+            >
+              <source media="(max-width: 700px)" srcSet={imageUrl(`/images/${photo}-mobile.webp`)} />
+              <img
+                src={imageUrl(`/images/${photo}.webp`)}
+                srcSet={`${imageUrl(`/images/${photo}-medium.webp`)} 1216w, ${imageUrl(`/images/${photo}.webp`)} ${width}w`}
+                sizes="100vw"
+                alt={alt}
+                {...{ fetchpriority: index === current ? 'high' : 'low' }}
+              />
+            </picture>
+          ))}
         </div>
-      </div>
-      <div className="hero-visual">
-        <img
-          src={imageUrl('/images/hero-white-hen.webp')}
-          srcSet={`${imageUrl('/images/hero-white-hen-small.webp')} 760w, ${imageUrl('/images/hero-white-hen.webp')} 1448w`}
-          sizes="(max-width: 650px) 100vw, 51vw"
-          width="1448"
-          height="1086"
-          alt="A white hen with a red comb standing in a sunlit poultry barn"
-          fetchPriority="high"
-        />
-        <svg className="hero-curve" viewBox="0 0 180 550" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="#071c46" d="M0 0h124C154 190 12 412 178 550H0z" />
-          <path fill="#0643b5" d="M0 0h106C132 197-1 414 157 550H0z" />
-          <path fill="#ed1c24" d="M0 0h98C129 160 20 286 39 415 18 310 82 133 82 0z" />
-          <path fill="#f3f7fc" d="M0 0h80C110 177-27 411 131 550H0z" />
-        </svg>
-      </div>
-    </section>
+        <div className="shell hero-layout">
+          <div className="hero-copy">
+            <p className="hero-brand">
+              <Sunrise size={26} strokeWidth={1.75} />
+              {t(businessInfo.name)}
+            </p>
+            <div aria-live="polite" aria-atomic="true">
+              <div key={slide.photo} className="hero-message">
+                <h1>
+                  {t(slide.title)} <em>{t(slide.accent)}</em>
+                </h1>
+                <p className="hero-description">{t(slide.description)}</p>
+              </div>
+            </div>
+            <div className="actions hero-actions">
+              <Link className="cta red" to={slide.link}>
+                {t(slide.action)} <ArrowRight size={19} />
+              </Link>
+              <a className="cta glass" href={whatsappLink} target="_blank" rel="noreferrer">
+                <FaWhatsapp size={21} /> {t('WhatsApp Us')}
+              </a>
+            </div>
+          </div>
+          <div className="hero-note" aria-hidden="true" key={current}>
+            {t(slide.note)}
+            <svg
+              viewBox="0 0 135 57"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path pathLength="1" d="M4 7C25 61 91 53 125 10M102 17Q115 14 127 6Q128 22 124 30" />
+            </svg>
+          </div>
+          {current === 0 && <HenParade />}
+          {current === 1 && <HatchingEgg />}
+          <div className="hero-view">
+            <Viewer
+              model={current === 0 ? 'hen' : current === 1 ? 'eggs' : 'fillet'}
+              label={
+                current === 0 ? t('Meet the hen in 3D', 'కోడిని 3Dలో చూడండి') : t('View in 3D', '3D చూడండి')
+              }
+            />
+          </div>
+          <div className="hero-controls">
+            <div className="slide-dots">
+              <button
+                type="button"
+                className="slide-play"
+                onClick={() => setPlaying(!playing)}
+                aria-label={playing ? t('Pause slideshow', 'ఆపండి') : t('Play slideshow', 'ప్రారంభించండి')}
+              >
+                {playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
+                {visible && playing && (
+                  <svg key={current} className="slide-clock" viewBox="0 0 40 40" aria-hidden="true">
+                    <circle
+                      cx="20"
+                      cy="20"
+                      r="18.5"
+                      pathLength="1"
+                      stroke="white"
+                      strokeWidth="2"
+                      fill="none"
+                    />
+                  </svg>
+                )}
+              </button>
+              {slides.map(({ photo, title, accent }, index) => (
+                <button
+                  key={photo}
+                  type="button"
+                  aria-current={index === current ? 'true' : undefined}
+                  aria-label={`${te ? 'చూడండి' : 'Show'} ${t(title)} ${t(accent)}`}
+                  onClick={() => selectSlide(index)}
+                />
+              ))}
+            </div>
+            <div className="slide-arrows">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label={t('Previous slide', 'మునుపటి చిత్రం')}
+              >
+                <ArrowLeft />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label={t('Next slide', 'తరువాతి చిత్రం')}>
+                <ArrowRight />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <ShopHighlights />
+    </div>
   );
 }

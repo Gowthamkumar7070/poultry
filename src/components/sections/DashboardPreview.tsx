@@ -1,7 +1,7 @@
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { RateTrendChart } from '@/components/charts/RateTrendChart';
 import { AnalyticsCards } from '@/components/charts/AnalyticsCards';
-import { useRates } from '@/contexts/RateContext';
+import { useRates } from '@/hooks/useRates';
 import { Button } from '@/components/ui/Button';
 
 export function DashboardPreview() {

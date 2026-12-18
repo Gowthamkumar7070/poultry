@@ -3,7 +3,7 @@ import { AnalyticsCards } from '@/components/charts/AnalyticsCards';
 import { RateTrendChart } from '@/components/charts/RateTrendChart';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { LiveRatesSection } from '@/components/sections/LiveRatesSection';
-import { useRates } from '@/contexts/RateContext';
+import { useRates } from '@/hooks/useRates';
 import { monthlyTrend, yesterdayRates } from '@/data/rates';
 
 export function DashboardPage() {

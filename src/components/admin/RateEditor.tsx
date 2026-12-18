@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { FiSave } from 'react-icons/fi';
-import { useRates } from '@/contexts/RateContext';
+import { useRates } from '@/hooks/useRates';
 import { updateRates } from '@/services/ratesService';
 import { parseWhatsAppRateMessage, sampleTeluguRateMessage } from '@/utils/rateParser';
 import { DailyRates } from '@/types';

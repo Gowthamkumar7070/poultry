@@ -3,7 +3,7 @@ import { FiArrowDownRight, FiArrowUpRight, FiClock } from 'react-icons/fi';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CountUpNumber } from '@/components/ui/CountUpNumber';
 import { RateIcon } from '@/components/ui/RateIcon';
-import { useRates } from '@/contexts/RateContext';
+import { useRates } from '@/hooks/useRates';
 import { getRateCards, yesterdayRates } from '@/data/rates';
 import { formatTime } from '@/utils/format';
 import { staggerContainer, fadeUp } from '@/animations/variants';

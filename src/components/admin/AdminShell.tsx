@@ -2,7 +2,7 @@ import { imageUrl } from '@/utils/imageUrl';
 import { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { FiImage, FiLogOut, FiPackage, FiPieChart, FiTrendingUp } from 'react-icons/fi';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/hooks/useAuth';
 import { classNames } from '@/utils/format';
 
 const adminLinks = [

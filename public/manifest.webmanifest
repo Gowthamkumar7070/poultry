@@ -1,11 +1,13 @@
 {
   "name": "Vijetha Poultry Center",
-  "short_name": "Poultry",
+  "short_name": "Vijetha",
+  "scope": "./",
+  "id": "./",
   "description": "Fresh Poultry Every Day",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0643B5",
+  "theme_color": "#09255e",
   "icons": [
     {
       "src": "images/vijetha-icon-192.png",

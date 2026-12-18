@@ -1,74 +1,26 @@
-# Premium Poultry Business Website
+# Vijetha Poultry Center
 
-A modern, premium, production-ready poultry business website built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, React Router, React Icons, Supabase-ready services and Recharts analytics.
+[Open the storefront and owner guide](docs/shop.md) for local setup, bilingual ordering, pickup slots, rewards, installation and hosted configuration.
 
-## Features
+The active site uses React, Vite and TypeScript. Its 3D viewer loads Three.js on demand. The price and order service uses a private local store in development and Supabase when hosted.
 
-- Premium fullscreen hero using your uploaded poultry images and logo
-- Custom animated poultry loader with walking hen, footprints, feathers and loading percentage
-- Sticky transparent navbar that becomes solid on scroll
-- Live rate cards for Farm Rate, Live Bird Rate, Dressed Chicken, Skinless Chicken and Eggs Rate
-- Animated counters, glow cards, scroll reveals, page transitions and parallax hero
-- Dashboard with today/yesterday rates, weekly trend, monthly trend, highest, lowest and average price
-- Product cards for live chicken, whole chicken, skinless chicken, breast, curry cut, boneless and eggs
-- Poultry farm section with gallery, process timeline, hygiene standards and freshness guarantee
-- Masonry gallery with lightbox, lazy loading, hover zoom and fullscreen preview
-- Animated testimonials carousel
-- Contact page with phone, WhatsApp, map, business hours, floating WhatsApp button and form
-- Secure demo admin panel for rates, product uploads, image uploads, history and analytics
-- Vercel API routes for future rate automation
-- Supabase schema and sample data
-- SEO with meta tags, Open Graph, Twitter cards, structured data, robots.txt and sitemap.xml
+## Local development
 
-## Tech Stack
+Run `npm ci` and `npm run dev`. To open `/owner`, run `npm run shop:key` in a second terminal and use the generated local key.
 
-- React + TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-- React Router
-- React Icons
-- Supabase-ready data layer
-- Recharts analytics
-- Vercel deploy support
+## Legacy rate service
 
-## Installation
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-## Admin Login
-
-Default demo credentials:
-
-```txt
-admin@poultry.local
-poultry2026
-```
-
-Change these in `.env`:
-
-```txt
-VITE_ADMIN_EMAIL=your-email@example.com
-VITE_ADMIN_PASSWORD=strong-password
-```
-
-For real production authentication, replace the local demo auth with Supabase Auth or Firebase Auth.
+The following optional integration is separate from the storefront order service.
 
 ## Environment Variables
 
-See `.env.example`.
+Use server variables for service keys.
 
 Important variables:
 
 ```txt
 VITE_SITE_URL=https://your-domain.com
-VITE_BUSINESS_NAME=Vijetha Chicken Center
+VITE_BUSINESS_NAME=Vijetha Poultry Center
 VITE_BUSINESS_PHONE=+91 80967 39826
 VITE_BUSINESS_WHATSAPP=918096739826
 VITE_SUPABASE_URL=
@@ -130,7 +82,7 @@ Use the architecture in `docs/whatsapp-automation.md`:
 2. Parser extracts Telugu rate values.
 3. Worker posts to `/api/rates/update` with a secret.
 4. Supabase stores rates.
-5. Website updates automatically.
+5. The legacy rates endpoint reflects the changes. Publish storefront prices separately in the owner panel.
 
 ## Development Guide
 
@@ -154,7 +106,9 @@ src/
   pages/        route pages
   routes/       router and protected routes
   services/     Supabase/local data services
-  store/        reserved for Zustand/Redux expansion
+  shop/         prices, orders, Telugu translations and owner controls
+  scene/        3D hen, product models and farm tour
+server/         local shop storage, order rules and offline build
   types/        TypeScript contracts
   utils/        formatting, parser, SEO, storage
 api/            Vercel serverless API routes
@@ -169,7 +123,7 @@ docs/           integration guides
 3. Framework preset: Vite.
 4. Build command: `npm run build`.
 5. Output directory: `dist`.
-6. Add environment variables from `.env.example`.
+6. Configure the environment variables in [the shop guide](docs/shop.md).
 7. Deploy.
 
 ## Performance Notes
@@ -177,14 +131,14 @@ docs/           integration guides
 - Code splitting configured in `vite.config.ts`
 - Images are served from `public/images` with Vercel cache headers
 - Lazy loading is enabled for gallery/product/farm images
-- Framer Motion animations use transform/opacity for smooth 60 FPS
+- Animations respect the device motion preference
 - Recharts is split into its own chunk
 - Supabase is split into its own chunk
 - `robots.txt`, `sitemap.xml`, Open Graph, Twitter cards and JSON-LD are included
 
 ## Production Hardening Checklist
 
-- Replace demo admin login with Supabase Auth/Firebase Auth
+- Keep the owner key in the server environment
 - Use real business address and Google Maps embed URL
 - Replace placeholder social links
 - Connect contact form to backend/email/CRM

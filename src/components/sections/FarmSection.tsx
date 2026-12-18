@@ -1,50 +1,65 @@
-import { BadgeCheck, ClipboardCheck, Droplets, Egg, PackageCheck, ShieldCheck, Truck, Warehouse } from 'lucide-react';
+import { FarmTour } from '@/scene/FarmTour';
+import { Footprints } from '@/scene/Footprints';
+import { useShop } from '@/shop/useShop';
+import { ArrowRight, Droplets, Egg, ShieldCheck, Truck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Reveal } from '@/components/ui/Reveal';
 import { FarmStory } from './FarmStory';
 
 const standards = [
-  { title: 'Daily Freshness', text: 'Fresh poultry and eggs for the daily counter.', icon: Egg },
-  { title: 'Clean Handling', text: 'Careful preparation, packing and handover.', icon: Droplets },
-  { title: 'Farm Monitoring', text: 'Regular observation of flock health and growth.', icon: ShieldCheck },
-  { title: 'Fast Supply', text: 'Order coordination for homes and businesses.', icon: Truck },
+  { title: 'Daily Freshness', text: 'Fresh poultry and eggs at the counter each day.', icon: Egg },
+  { title: 'Clean Handling', text: 'We clean and pack each cut with care.', icon: Droplets },
+  { title: 'Flock Care', text: 'We check the health and growth of our birds.', icon: ShieldCheck },
+  { title: 'Order Pickup', text: 'Choose a collection time with our team.', icon: Truck },
 ];
 
-const timeline = [
-  { title: 'Farm Batch Monitoring', text: 'Check flock health and readiness.', icon: Warehouse },
-  { title: 'Morning Rate Confirmation', text: 'Confirm shop details before preparing orders.', icon: ClipboardCheck },
-  { title: 'Fresh Processing and Packing', text: 'Prepare and pack cuts for each order.', icon: PackageCheck },
-  { title: 'Customer Pickup or Delivery', text: 'Arrange pickup or ask the shop about delivery.', icon: Truck },
-];
-
-export function FarmSection() {
+export function FarmSection({ compact = false }: { compact?: boolean }) {
+  const { t } = useShop();
   return (
     <section id="farm" className="section farm-section" data-section="/poultry-farm">
+      <Footprints />
       <div className="shell">
         <div className="split farm-layout">
-          <Reveal><FarmStory /></Reveal>
+          <Reveal>
+            <FarmStory />
+          </Reveal>
           <div>
-            <SectionHeader eyebrow="Poultry Farm" title={<>From Our Farm<br />to <em>Your Kitchen</em></>} description="We monitor the flock, handle each order with care and prepare it for collection." align="left" />
+            <SectionHeader
+              eyebrow={t('Poultry Farm')}
+              title={
+                <>
+                  {t('From Our Farm', 'మా ఫారం నుంచి')}
+                  <br />
+                  {t('to', 'మీ')} <em>{t('Your Kitchen', 'వంటింటికి')}</em>
+                </>
+              }
+              align="left"
+            />
             <Reveal className="feature-grid">
-              {standards.map(({ title, text, icon: Icon }, index) => (
+              {standards.map(({ title, text, icon: Icon }) => (
                 <article key={title} className="feature-card">
-                  <span className={`icon-tile tone-${index}`}><Icon size={22} /></span>
-                  <div><h3>{title}</h3><p>{text}</p></div>
+                  <Icon size={25} />
+                  <div>
+                    <h3>{t(title)}</h3>
+                    <p>{t(text)}</p>
+                  </div>
                 </article>
               ))}
             </Reveal>
+            {compact && (
+              <Link className="cta primary" to="/poultry-farm">
+                {t('Visit Our Farm', 'మా ఫారం చూడండి')} <ArrowRight size={17} />
+              </Link>
+            )}
           </div>
         </div>
-        <div className="process">
-          <div className="process-heading"><BadgeCheck size={22} /><h2>Our Farm-to-Customer Process</h2></div>
-          <Reveal>
-            <ol className="process-grid">
-              {timeline.map(({ title, text, icon: Icon }, index) => (
-                <li key={title}><span className={`process-icon tone-${index % 2}`}><Icon size={23} /></span><h3>{title}</h3><p>{text}</p></li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
+        {!compact && (
+          <div className="process">
+            <h2>{t('How your order comes together', 'మీ ఆర్డర్ సిద్ధమయ్యే విధానం')}</h2>
+            <FarmTour />
+          </div>
+        )}
       </div>
     </section>
   );

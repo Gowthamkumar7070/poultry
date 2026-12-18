@@ -1,4 +1,4 @@
-import { AboutSection, WhyChooseUs } from '@/components/sections/AboutSection';
+import { AboutSection } from '@/components/sections/AboutSection';
 import { SEO } from '@/components/ui/SEO';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ProductsSection } from '@/components/sections/ProductsSection';
@@ -12,8 +12,7 @@ export function HomePage() {
       <SEO title="Fresh Poultry Every Day" path="/" />
       <HeroSection />
       <ProductsSection featured />
-      <FarmSection />
-      <WhyChooseUs />
+      <FarmSection compact />
       <GallerySection compact />
       <AboutSection />
       <ContactSection />

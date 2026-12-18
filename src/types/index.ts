@@ -39,6 +39,7 @@ export interface Product {
 export interface GalleryImage {
   id: string;
   src: string;
+  fullSize?: string;
   title: string;
   category: 'Farm' | 'Products' | 'Store' | 'Eggs';
   featured?: boolean;

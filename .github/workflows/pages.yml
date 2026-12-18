@@ -34,6 +34,7 @@ jobs:
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_HASH_ROUTER: 'true'
+          VITE_SHOP_API_URL: ${{ vars.VITE_SHOP_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           name: ${{ env.PAGES_ARTIFACT_NAME }}

@@ -4,8 +4,8 @@ export const products: Product[] = [
   {
     id: 'live-chicken',
     name: 'Live Chicken',
-    image: '/images/live-pair.webp',
-    description: 'Live birds from monitored poultry batches.',
+    image: '/images/hero-white-hen-small.webp',
+    description: 'Live birds from our poultry farm.',
     availability: 'Available Today',
     priceKey: 'liveBirdRate',
     tags: ['Live bird', 'Fresh arrival'],

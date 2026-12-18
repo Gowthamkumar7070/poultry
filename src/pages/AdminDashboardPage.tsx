@@ -8,7 +8,7 @@ import { HistoryTable } from '@/components/admin/HistoryTable';
 import { AnalyticsCards } from '@/components/charts/AnalyticsCards';
 import { RateTrendChart } from '@/components/charts/RateTrendChart';
 import { SEO } from '@/components/ui/SEO';
-import { useRates } from '@/contexts/RateContext';
+import { useRates } from '@/hooks/useRates';
 import { deleteHistoryEntry } from '@/services/ratesService';
 
 export function AdminDashboardPage() {

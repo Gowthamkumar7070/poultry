@@ -1,3 +1,4 @@
+import { ShopProvider } from '@/shop/ShopProvider';
 import { BrowserRouter, HashRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { AppRoutes } from '@/routes/AppRoutes';
@@ -8,10 +9,12 @@ const Router = import.meta.env.VITE_HASH_ROUTER === 'true' ? HashRouter : Browse
 export default function App() {
   return (
     <HelmetProvider>
-      <Router>
-        <PoultryLoader />
-        <AppRoutes />
-      </Router>
+      <ShopProvider>
+        <Router>
+          <PoultryLoader />
+          <AppRoutes />
+        </Router>
+      </ShopProvider>
     </HelmetProvider>
   );
 }

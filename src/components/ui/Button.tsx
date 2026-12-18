@@ -29,7 +29,7 @@ type ActionButtonProps = CommonProps & Omit<ButtonHTMLAttributes<HTMLButtonEleme
 type ButtonProps = LinkButtonProps | ActionButtonProps;
 
 export function Button(props: ButtonProps) {
-  const { children, variant = 'primary', className } = props;
+  const { children, variant = 'primary', className, ...rest } = props;
   const base = classNames(
     'group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-bold transition duration-300 focus:outline-none focus:ring-4 focus:ring-royal/20',
     styles[variant],
@@ -38,11 +38,10 @@ export function Button(props: ButtonProps) {
 
   const ripple = <span className="absolute inset-0 -translate-x-full bg-white/20 transition-transform duration-500 group-hover:translate-x-0" />;
 
-  if ((props as LinkButtonProps).to) {
-    const { to, children: _children, variant: _variant, className: _className, ...linkProps } = props as LinkButtonProps;
+  if (rest.to !== undefined) {
     return (
       <motion.span whileTap={{ scale: 0.98 }}>
-        <Link {...linkProps} to={to} className={base}>
+        <Link {...rest} className={base}>
           {ripple}
           <span className="relative z-10 flex items-center gap-2">{children}</span>
         </Link>
@@ -50,10 +49,9 @@ export function Button(props: ButtonProps) {
     );
   }
 
-  const { children: _children, variant: _variant, className: _className, ...buttonProps } = props as ActionButtonProps;
   return (
     <motion.span whileTap={{ scale: 0.98 }} className="inline-flex">
-      <button {...buttonProps} className={base}>
+      <button {...rest} className={base}>
         {ripple}
         <span className="relative z-10 flex items-center gap-2">{children}</span>
       </button>

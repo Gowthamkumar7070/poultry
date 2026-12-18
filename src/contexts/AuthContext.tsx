@@ -1,14 +1,8 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
+import { ReactNode, useMemo, useState } from 'react';
 import { AdminUser } from '@/types';
 import { loadJson, saveJson } from '@/utils/storage';
+import { AuthContext, type AuthContextValue } from '@/hooks/useAuth';
 
-interface AuthContextValue {
-  user: AdminUser | null;
-  login: (email: string, password: string) => Promise<boolean>;
-  logout: () => void;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
 const AUTH_KEY = 'premium-poultry-admin';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -34,10 +28,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }), [user]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
-  return ctx;
 }

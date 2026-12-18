@@ -7,7 +7,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   if (request.method !== 'POST') return response.status(405).json({ error: 'Method not allowed' });
 
   const secret = process.env.RATES_UPDATE_SECRET;
-  if (secret && request.headers['x-rate-update-secret'] !== secret) {
+  if (!secret || request.headers['x-rate-update-secret'] !== secret) {
     return response.status(401).json({ error: 'Invalid update secret' });
   }
 
