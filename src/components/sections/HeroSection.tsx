@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import { businessInfo, whatsappLink } from '@/data/business';
 import { useSwipe } from '@/hooks/useSwipe';
 import { imageUrl } from '@/utils/imageUrl';
+import { Film } from '@/components/ui/Film';
 import { HenParade, HatchingEgg } from '@/components/ui/HenParade';
 import { ShopHighlights } from './ShopHighlights';
 
@@ -103,6 +104,7 @@ export function HeroSection() {
             </picture>
           ))}
         </div>
+        <Film name="hens" active={current === 0} />
         <div className="shell hero-layout">
           <div className="hero-copy">
             <p className="hero-brand">
@@ -139,6 +141,7 @@ export function HeroSection() {
               <path pathLength="1" d="M4 7C25 61 91 53 125 10M102 17Q115 14 127 6Q128 22 124 30" />
             </svg>
           </div>
+
           {current === 0 && <HenParade />}
           {current === 1 && <HatchingEgg />}
           <div className="hero-view">

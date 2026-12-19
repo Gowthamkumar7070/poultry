@@ -6,7 +6,8 @@ type Shop = {
   t: (english: string, telugu?: string) => string;
   toggleLanguage: () => void;
   dark: boolean;
-  toggleDark: () => void;
+  theme: string;
+  setTheme: (value: string) => void;
   data: Snapshot | null;
   online: boolean;
   request: (payload: Record<string, unknown>) => Promise<Snapshot>;
@@ -28,7 +29,10 @@ export async function query(token: string, body: Record<string, unknown>): Promi
   const url = import.meta.env.VITE_SHOP_API_URL || '/api/shop';
   const result = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token,
+    },
     body: JSON.stringify(body),
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),

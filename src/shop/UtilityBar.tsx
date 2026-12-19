@@ -6,7 +6,7 @@ import { useShop } from './useShop';
 
 type InstallEvent = Event & { prompt: () => Promise<void> };
 export function UtilityBar() {
-  const { t, te, toggleLanguage, dark, toggleDark, data } = useShop();
+  const { t, te, toggleLanguage, dark, theme, setTheme, data } = useShop();
   const [prompt, setPrompt] = useState<InstallEvent | null>(null);
   const [installed, setInstalled] = useState(() => matchMedia('(display-mode: standalone)').matches);
   const info = useRef<HTMLDialogElement>(null);
@@ -60,13 +60,18 @@ export function UtilityBar() {
           <Languages size={16} />
           {te ? 'English' : 'తెలుగు'}
         </button>
-        <button
-          type="button"
-          onClick={toggleDark}
-          aria-label={dark ? t('Light mode', 'లైట్ మోడ్') : t('Dark mode', 'డార్క్ మోడ్')}
-        >
-          {dark ? <Sun size={17} /> : <Moon size={16} />}
-        </button>
+        <label className="lighting">
+          {dark ? <Moon size={17} /> : <Sun size={17} />}
+          <select
+            aria-label={t('Lighting', 'వెలుతురు')}
+            value={theme}
+            onChange={(e) => setTheme(e.target.value)}
+          >
+            <option value="auto">{t('Automatic · India time', 'ఆటో · భారత కాలం')}</option>
+            <option value="light">{t('Daylight', 'పగలు')}</option>
+            <option value="dark">{t('Evening', 'సాయంత్రం')}</option>
+          </select>
+        </label>
       </div>
       <dialog className="shop-dialog install-info" ref={info}>
         <button

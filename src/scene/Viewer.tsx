@@ -3,6 +3,8 @@ import { cuts } from '@/data/cuts';
 import { products } from '@/data/products';
 import {
   Image as Photo,
+  ZoomIn,
+  ZoomOut,
   Box,
   ChevronLeft,
   ChevronRight,
@@ -151,13 +153,26 @@ export function Viewer({
         </div>
         <div className="model-area">
           <canvas ref={canvas} aria-label={title} hidden={showPhoto || state === 'loading'} tabIndex={0} />
+          {state === 'ready' && !compare && (
+            <div className="lens">
+              <button aria-label={t('Zoom in', 'పెద్దగా')} onClick={() => stage.current?.magnify(1.25)}>
+                <ZoomIn size={18} />
+              </button>
+              <button aria-label={t('Zoom out', 'చిన్నగా')} onClick={() => stage.current?.magnify(0.8)}>
+                <ZoomOut size={18} />
+              </button>
+            </div>
+          )}
           {state === 'loading' && <RefreshCw className="model-loading" />}
           {showPhoto && <img className="model-reference" src={imageUrl(source)} alt={title} />}
         </div>
         {state === 'ready' && !compare ? (
           <>
             <p className="model-hint">
-              {t('Drag to turn and tilt · Arrow keys also work', 'తిప్పడానికి లాగండి లేదా బాణం కీలు వాడండి')}
+              {t(
+                'Drag or use arrows to turn · Pinch to zoom',
+                'తిప్పడానికి లాగండి · జూమ్ కోసం రెండు వేళ్లు వాడండి',
+              )}
             </p>
             <div className="view-tools">
               <button aria-label={t('Turn left', 'ఎడమకు')} onClick={() => stage.current?.rotate(-0.38, 0)}>

@@ -1,3 +1,4 @@
+import { HenParade } from '@/components/ui/HenParade';
 import { useState, useEffect, type FormEvent } from 'react';
 import { Settings2, LockKeyhole } from 'lucide-react';
 import { products } from '@/data/products';
@@ -64,6 +65,7 @@ export function Owner() {
   const update = (id: string, stage: Stage) => submit({ action: 'stage', id, stage });
   return (
     <section className="shell section order-page owner">
+      <HenParade />
       <div className="orders-title">
         <h1>{t('Shop owner', 'దుకాణ యజమాని')}</h1>
         {snapshot && (

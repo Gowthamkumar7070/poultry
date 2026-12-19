@@ -2,22 +2,22 @@
   position: absolute;
   bottom: 6px;
   left: 39%;
-  width: clamp(164px, 14.8vw, 228px);
+  width: clamp(210px, 18vw, 285px);
   z-index: 1;
 }
 .flock { display: flex; align-items: flex-end; gap: 1%; pointer-events: none; }
-.hen, .chick { display: block; position: relative; overflow: hidden; aspect-ratio: 1; }
-.hen { width: 52%; }
-.chick { width: 23%; }
-.hen img, .chick img { width: 400%; max-width: none; height: 600%; }
-.flock :is(.hen,.chick)::before {
+.bird-sprite { display: block; position: relative; overflow: hidden; aspect-ratio: 1; }
+.flock .chick { width: 23%; margin-bottom: 3%; }
+.flock .hen { width: 52%; }
+.bird-sprite img { width: 400%; max-width: none; height: 600%; }
+.flock > span::before {
   content: '';
   position: absolute;
   inset: auto 6% 1% 6%;
   height: 10%;
   background: radial-gradient(ellipse, #0b1a39aa, transparent 70%);
 }
-.flock .chick { margin-bottom: 3%; }
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-photos .is-active img { transform-origin: 68% 35%; }
   .feature-card:hover svg, .contact-card:hover svg { animation: pop .55s var(--ease); }
@@ -34,7 +34,7 @@
   .hen-parade { left: 42%; width: 150px; }
 }
 @media (max-width: 700px) {
-  .hen-parade { left: 48%; translate: -50% 0; bottom: 2px; width: clamp(100px, 32vw, 140px); }
+  .hen-parade { left: 54%; translate: -50% 0; bottom: 6px; width: clamp(108px, calc(100% - 242px), 164px); }
 }
 @media (max-width: 370px) {
   .hero-controls .slide-dots button { padding: 0 5px; }
@@ -77,8 +77,8 @@
 }
 .hatch-scene { position: absolute; inset: 0; transform-origin: 50% 90%; }
 .hatch svg { position: absolute; inset: 0; }
-.hatch .chick { position: absolute; width: 89%; inset: -2% 0 0 8%; }
-.hatch .shell-top { transform: translate(-3%, -36%) rotate(-18deg) scale(.56); }
+.hatch .chick { position: absolute; width: 90%; top: 9%; left: 5%; }
+.hatch .shell-top { transform: translate(-48%, 23%) rotate(-120deg) scale(.64); }
 .crack-rays { opacity: 0; }
 @keyframes wobble {
   0%, 28%, 57%, 62%, 100% { transform: rotate(0); }
@@ -94,8 +94,9 @@
 }
 @keyframes crack {
   0%, 58% { transform: none; }
-  77% { transform: translate(-12%, -65%) rotate(-12deg) scale(.76); }
-  100% { transform: translate(-3%, -36%) rotate(-18deg) scale(.56); }
+  73% { transform: translate(-26%, -62%) rotate(-38deg) scale(.84); }
+  92% { transform: translate(-50%, 25%) rotate(-129deg) scale(.64); }
+  100% { transform: translate(-48%, 23%) rotate(-120deg) scale(.64); }
 }
 @keyframes hatch-rays {
   0%, 58% { opacity: 0; transform: scale(.7); }
@@ -109,7 +110,7 @@
   .hatch .crack-rays { animation: hatch-rays 2.35s both; }
 }
 @media (max-width: 700px) {
-  .hatch { width: 52px; bottom: 4px; left: 48%; translate: -50% 0; }
+  .hatch { width: clamp(56px, 13vw, 74px); bottom: 7px; left: 52%; translate: -50% 0; }
 }
 
 .slide-dots { margin-left: 0; }
@@ -138,3 +139,5 @@
 @media (max-width: 390px) {
   .hero-controls .slide-dots button[aria-current]::after { width: 19px; }
 }
+
+.owner .hen-parade { position:relative; display:block; width:148px; left:auto; bottom:auto; translate:none; margin:0 auto 12px; }

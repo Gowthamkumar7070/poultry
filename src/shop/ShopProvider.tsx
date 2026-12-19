@@ -29,7 +29,22 @@ function device() {
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [te, setTe] = useState(() => stored('language') === 'te');
-  const [dark, setDark] = useState(() => stored('theme') === 'dark');
+  const [theme, setTheme] = useState(() => stored('lighting') || 'auto');
+  function evening() {
+    const hour = new Date(Date.now() + 19800000).getUTCHours();
+    return hour >= 18 || hour < 6;
+  }
+  const [late, setLate] = useState(evening);
+  const dark = theme === 'auto' ? late : theme === 'dark';
+  useEffect(() => {
+    const update = () => setLate(evening());
+    const timer = setInterval(update, 60000);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
   const [token] = useState(device);
   const [data, setData] = useState<Snapshot | null>(null);
   const [online, setOnline] = useState(false);
@@ -64,8 +79,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#081737' : '#092664');
     save('language', te ? 'te' : 'en');
-    save('theme', dark ? 'dark' : 'light');
-  }, [te, dark]);
+    save('lighting', theme);
+  }, [te, dark, theme]);
   const t = useCallback((en: string, local?: string) => (te ? local || translations[en] || en : en), [te]);
   return (
     <ShopContext.Provider
@@ -78,7 +93,8 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         request,
         refresh,
         toggleLanguage: () => setTe(!te),
-        toggleDark: () => setDark(!dark),
+        theme,
+        setTheme,
       }}
     >
       {children}

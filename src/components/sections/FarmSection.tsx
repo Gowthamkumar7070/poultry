@@ -8,10 +8,26 @@ import { Reveal } from '@/components/ui/Reveal';
 import { FarmStory } from './FarmStory';
 
 const standards = [
-  { title: 'Daily Freshness', text: 'Fresh poultry and eggs at the counter each day.', icon: Egg },
-  { title: 'Clean Handling', text: 'We clean and pack each cut with care.', icon: Droplets },
-  { title: 'Flock Care', text: 'We check the health and growth of our birds.', icon: ShieldCheck },
-  { title: 'Order Pickup', text: 'Choose a collection time with our team.', icon: Truck },
+  {
+    title: 'Daily Freshness',
+    text: 'Fresh poultry and eggs at the counter each day.',
+    icon: Egg,
+  },
+  {
+    title: 'Clean Handling',
+    text: 'We clean and pack each cut with care.',
+    icon: Droplets,
+  },
+  {
+    title: 'Flock Care',
+    text: 'We check the health and growth of our birds.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Order Pickup',
+    text: 'Choose a collection time with our team.',
+    icon: Truck,
+  },
 ];
 
 export function FarmSection({ compact = false }: { compact?: boolean }) {
@@ -54,12 +70,11 @@ export function FarmSection({ compact = false }: { compact?: boolean }) {
             )}
           </div>
         </div>
-        {!compact && (
-          <div className="process">
-            <h2>{t('How your order comes together', 'మీ ఆర్డర్ సిద్ధమయ్యే విధానం')}</h2>
-            <FarmTour />
-          </div>
-        )}
+
+        <div className="process">
+          <h2>{t('How your order comes together', 'మీ ఆర్డర్ సిద్ధమయ్యే విధానం')}</h2>
+          <FarmTour />
+        </div>
       </div>
     </section>
   );

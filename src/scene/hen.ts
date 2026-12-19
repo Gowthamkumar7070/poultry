@@ -55,7 +55,13 @@ export function hen(root: T.Group, plumage: T.Texture) {
   fan.position.set(227, 60, 0);
   neck.add(skull);
   skull.position.set(-167, 340, 0);
-  const skeleton = new T.Skeleton([trunk, neck, skull, fan]);
+  const wings = [-1, 1].map((side) => {
+    const bone = new T.Bone();
+    bone.position.set(-110, 55, side * 170);
+    trunk.add(bone);
+    return bone;
+  });
+  const skeleton = new T.Skeleton([trunk, neck, skull, fan, ...wings]);
   rig.updateMatrixWorld(true);
   skeleton.calculateInverses();
 
@@ -69,6 +75,12 @@ export function hen(root: T.Group, plumage: T.Texture) {
       const n = part === 'body' ? (1 - smooth(425, 704, y)) * (1 - smooth(388, 658, x)) : 0;
       const h = part === 'head' ? 1 : n * (1 - smooth(187, 357, y)) * (1 - smooth(260, 488, x));
       const f = part === 'tail' ? smooth(840, 1035, x) : part === 'body' ? smooth(850, 1140, x) * 0.5 : 0;
+      if (part === 'wing') {
+        const flex = smooth(475, 930, x);
+        indices.push(0, pos.getZ(i) < 0 ? 4 : 5, 0, 0);
+        weights.push(1 - flex, flex, 0, 0);
+        continue;
+      }
       indices.push(0, 1, 2, 3);
       weights.push(1 - Math.max(h, n) - f, Math.max(0, n - h), h, f);
     }
@@ -326,6 +338,13 @@ export function hen(root: T.Group, plumage: T.Texture) {
         1.264 * peck + (1 - dip) * (0.022 * Math.sin(time * 4.1) + walk * 0.044 * Math.sin(phase));
       skull.rotation.z = -0.7 * peck + (1 - dip) * 0.026 * Math.cos(time * 3.2);
       skull.rotation.y = (1 - dip) * (0.15 * Math.sin(time * 2.1) - 0.06);
+      // Brief feather adjustment, with the tips trailing the shoulder.
+      const settle = Math.max(0, Math.cos(time * 1.08 - 2.8)) ** 16;
+      wings.forEach((wing, i) => {
+        wing.rotation.y =
+          (i ? -1 : 1) * (0.009 * Math.sin(time * 2.1) + settle * (0.035 + 0.016 * Math.sin(time * 23 + i)));
+        wing.rotation.z = 0.014 * walk * Math.sin(phase + i * Math.PI) + 0.025 * settle;
+      });
       fan.rotation.z = 0.032 * Math.sin(time * 2.8) - 0.26 * peck;
       for (const eye of eyes) eye.scale.y = 1 - 0.96 * Math.max(0, Math.cos(time * 2.35)) ** 335;
       feet.forEach((leg, i) => {
