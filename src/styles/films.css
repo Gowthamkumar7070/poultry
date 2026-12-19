@@ -117,9 +117,9 @@
 }
 .dish {
   display: grid;
-  grid-template-columns: clamp(155px, 19vw, 235px) 1fr;
+  grid-template-columns: clamp(170px, 22vw, 270px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(22px, 4vw, 64px);
+  column-gap: clamp(22px, 4vw, 64px);
   background: var(--ice);
   border-radius: 24px;
   overflow: hidden;
@@ -129,9 +129,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  max-height: 236px;
+  min-height: 240px;
+  max-height: 320px;
 }
-.dish div {
+.dish .recipe-copy {
   padding: 22px 6% 22px 0;
 }
 .dish .eyebrow:before {
@@ -142,7 +143,7 @@
   letter-spacing: -0.035em;
   margin: 9px 0;
 }
-.dish p:last-child {
+.dish .recipe-amount {
   max-width: 65ch;
   color: var(--text);
   line-height: 1.65;
@@ -194,16 +195,16 @@
     height: 36px;
   }
   .dish {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
   .dish img {
-    height: 185px;
+    height: clamp(155px, 49vw, 230px);
+    min-height: 0;
   }
-  .dish div {
-    padding: 22px;
+  .dish .recipe-copy {
+    padding: 18px 18px 15px;
   }
-  .dish p:last-child {
+  .dish .recipe-amount {
     font-size: 0.94rem;
   }
   .lens button {
@@ -215,5 +216,259 @@
   .lightbox-controls button {
     width: 40px;
     height: 40px;
+  }
+}
+
+.recipe-times,
+.portions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.94rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.recipe-times span + span {
+  padding-inline-start: 10px;
+  border-left: 1px solid var(--text);
+}
+.portions {
+  margin-block: 15px 7px;
+}
+.portions button {
+  min-width: 42px;
+  min-height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+.portions button[aria-pressed='true'] {
+  background: #1246bc;
+  color: white;
+  border-color: #1246bc;
+}
+.recipe-amount {
+  font-weight: 700;
+}
+.recipe-details {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+}
+.recipe-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 1.02rem;
+  font-weight: 720;
+  color: var(--blue);
+  padding: 18px 5%;
+  list-style: none;
+}
+.recipe-details summary::-webkit-details-marker {
+  display: none;
+}
+.recipe-details[open] summary svg {
+  transform: rotate(180deg);
+}
+.recipe-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 5%;
+  padding: 0 5% 26px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.recipe-body li {
+  padding-block: 5px;
+}
+.recipe-body ul li {
+  border-bottom: 1px solid var(--line);
+}
+.recipe-body ol {
+  list-style: decimal;
+  padding-inline-start: 1.4em;
+}
+.recipe-body ol li::marker {
+  color: var(--accent);
+  font-weight: 800;
+}
+.recipe-body b {
+  color: var(--ink);
+}
+.recipe-body p {
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.contact-details .contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contact-grid .store-location,
+.contact-grid .contact-card:last-child {
+  grid-column: 1/-1;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: center;
+}
+.contact-grid :is(.store-location, .contact-card:last-child) .icon-tile {
+  grid-row: 1/3;
+  margin: 0;
+}
+.store-location span:last-child {
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-details[open] .recipe-body {
+    animation: rise 0.35s var(--ease);
+  }
+  .hero-photos picture {
+    transition: opacity 0.95s ease;
+    z-index: 0;
+  }
+  .hero-photos picture.is-active {
+    z-index: 1;
+  }
+  .hero-photos::after {
+    z-index: 2;
+  }
+  .hero-photos .is-active img {
+    animation-duration: 7.4s;
+    animation-timing-function: ease-out;
+  }
+  .hero .film.hens {
+    transition:
+      opacity 0.95s ease-in-out,
+      filter 0.7s;
+  }
+  .hero-message h1,
+  .hero-message .hero-description {
+    animation-duration: 0.72s;
+  }
+  .cut-visual .film {
+    transition: opacity 0.32s ease-out;
+  }
+  .recipe-details summary svg,
+  .portions button {
+    transition:
+      transform 0.22s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .portions button:active {
+    transform: scale(0.94);
+  }
+}
+@media (max-width: 700px) {
+  .recipe-times {
+    font-size: 0.85rem;
+    gap: 6px 8px;
+  }
+  .recipe-times span + span {
+    padding-inline-start: 8px;
+  }
+  .recipe-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    font-size: 0.93rem;
+    padding: 0 18px 20px;
+  }
+  .recipe-details summary {
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
+  .hero-layout {
+    padding-top: clamp(24px, 8vw, 38px);
+  }
+  .hero-description {
+    min-height: 3lh;
+    display: grid;
+    align-content: center;
+  }
+  .hero .hero-actions {
+    margin-top: 16px;
+  }
+  .hero .hero-controls {
+    bottom: clamp(52px, 11vw, 70px);
+  }
+  .contact-grid .store-location,
+  .contact-grid .contact-card:last-child {
+    column-gap: 11px;
+  }
+  .cut-options button {
+    min-height: 44px;
+  }
+  .cut-options {
+    gap: 6px;
+  }
+  .cut-actions {
+    flex-wrap: wrap;
+  }
+  .cut-visual .model-trigger {
+    left: 8px;
+    bottom: 8px;
+  }
+  .cut-visual .film-control {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+@media (max-width: 410px) {
+  .cut-options button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 5px;
+    gap: 4px;
+    font-size: 0.82rem;
+  }
+  .cut-options .sample {
+    width: 13px;
+    height: 15px;
+  }
+  .cut-guide {
+    padding: 24px 12px 15px;
+    gap: 18px;
+  }
+  .dish .eyebrow {
+    font-size: 0.67rem;
+    letter-spacing: 0.11em;
+  }
+  .portions {
+    gap: 7px;
+  }
+  .hero-actions .cta {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .hero-brand {
+    font-size: 0.68rem;
+    letter-spacing: 0.085em;
+  }
+}
+@media (max-width: 355px) {
+  .cut-options .sample {
+    display: none;
+  }
+  .hero .hero-actions .cta {
+    padding-inline: 8px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
+  .hero .hero-actions .red {
+    min-width: 0;
+  }
+  .hero h1 {
+    font-size: 12.25vw;
+  }
+  .hero-controls .slide-arrows button {
+    width: 40px;
+    height: 40px;
+  }
+  .hero .hen-parade {
+    bottom: 3px;
   }
 }

@@ -1,3 +1,4 @@
+import { usePointerEffects } from '@/animations/pointer';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useLayoutEffect } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
@@ -7,6 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 
 export function SiteLayout() {
+  usePointerEffects();
   const { pathname, search, hash, key } = useLocation();
   const activeSection = useActiveSection(pathname);
   const navigationType = useNavigationType();

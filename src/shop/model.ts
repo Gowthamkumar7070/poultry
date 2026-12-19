@@ -11,13 +11,24 @@ export const productIds = [
 export const stages = ['Requested', 'Confirmed', 'Preparing', 'Ready', 'Collected', 'Cancelled'] as const;
 export type Stage = (typeof stages)[number];
 export type Amounts = Record<string, number>;
-export type PriceList = { retail: Amounts; wholesale: Amounts; updated: string };
-export type Settings = { prices: PriceList; capacity: number; reward: string; target: number };
+export type PriceList = {
+  retail: Amounts;
+  wholesale: Amounts;
+  updated: string;
+};
+export type Settings = {
+  prices: PriceList;
+  capacity: number;
+  reward: string;
+  target: number;
+};
 export type Order = {
   id: string;
   stage: Stage;
   slot: string;
   quantities: Amounts;
+  ratesAtOrder?: Amounts;
+  grams?: Amounts;
   note: string;
   name: string;
   wholesale: boolean;
@@ -43,14 +54,23 @@ export const cutIds = ['strips', 'cubes', 'chunks', 'biryani'];
 export const baseId = (id: string) => (cutIds.includes(id) ? 'boneless' : id);
 export const unitOf = (id: string) =>
   id === 'eggs' ? 'tray' : ['live-chicken', 'whole-chicken'].includes(id) ? 'bird' : 'kg';
+export const weightStep = 0.25;
+export function weighedTotal(order: Order, grams: Amounts) {
+  if (!order.ratesAtOrder) return null;
+  const quantities = { ...order.quantities };
+  for (const id of Object.keys(quantities)) {
+    if (unitOf(id) === 'kg') quantities[id] = grams[id] / 1000;
+  }
+  return total(quantities, order.ratesAtOrder);
+}
 export function total(quantities: Amounts, rates: Amounts) {
   let sum = 0;
   for (const [id, amount] of Object.entries(quantities)) {
     const price = rates[baseId(id)];
     if (!price) return null;
-    sum += price * amount;
+    sum += Math.round(price * 100) * Math.round(amount * 1000);
   }
-  return Math.round(sum * 100) / 100;
+  return Math.round(sum / 1000) / 100;
 }
 export const rupees = (price: number) => '₹' + price.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 export const istDay = (date = Date.now()) => new Date(date + 19800000).toISOString().slice(0, 10);

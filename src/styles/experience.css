@@ -1,0 +1,472 @@
+/* Only the glass background gets a filter. Fixed menus keep the viewport as their containing block. */
+@supports (backdrop-filter: blur(1px)) {
+  .site-header.scrolled {
+    background: transparent;
+  }
+  .site-header.scrolled::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(17px) saturate(135%);
+    border-bottom: 1px solid var(--line);
+  }
+  .bottom-nav.is-visible {
+    background: color-mix(in srgb, var(--paper) 93%, transparent);
+    backdrop-filter: blur(15px);
+  }
+}
+.family-loader {
+  position: fixed;
+  inset: auto auto 96px 18px;
+  width: 120px;
+  z-index: 48;
+  padding: 5px 12px;
+  background: #06286cdf;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.family-loader .flock {
+  position: relative;
+}
+.pasture-air {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.pasture-air svg {
+  position: absolute;
+  bottom: 10px;
+  right: -4%;
+  width: 23%;
+  height: 13%;
+  transform-origin: bottom;
+  filter: blur(3px);
+  opacity: 0.68;
+  transform: scaleX(-1);
+}
+[data-light='night'] .pasture-air::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, transparent 40%, #07236666);
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+[data-light='night'] .pasture-air svg {
+  filter: brightness(0.55) blur(3px);
+}
+.tour-clip {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: -2;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+.tour-clip.active {
+  opacity: 1;
+}
+.tour-media[data-paused='true'] > img.present {
+  animation-play-state: paused;
+}
+[data-dusk='true'] .tour-clip {
+  filter: brightness(0.79);
+}
+.tour-media:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #eb2446, #ffcf80);
+  transform-origin: left;
+  transform: scaleX(var(--tour-progress, 0));
+  pointer-events: none;
+}
+.cooking {
+  position: relative;
+  overflow: hidden;
+  align-self: stretch;
+  isolation: isolate;
+}
+.cooking canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.cooking img {
+  display: block;
+  max-height: none;
+}
+.inspect {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.inspect:focus-visible {
+  outline-offset: -5px;
+}
+.inspect svg {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #071d52a8;
+  color: white;
+}
+.product-card .product-photo .model-trigger {
+  z-index: 3;
+}
+.dew {
+  position: absolute;
+  right: 6%;
+  bottom: 11%;
+  width: 20%;
+  height: 21%;
+  pointer-events: none;
+  opacity: 0.87;
+}
+.dew i {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1.02;
+  border-radius: 51% 49% 42% 58%;
+  background:
+    radial-gradient(circle at 26% 24%, white 3%, #ffffffad 8%, transparent 23%),
+    radial-gradient(circle at 68% 80%, #ffffff98, transparent 52%), #8c9eac21;
+  box-shadow:
+    inset 1px 1px 2px #38241155,
+    0 1px 2px #3c1e135e;
+  backdrop-filter: blur(0.8px);
+}
+.dew i:nth-child(2) {
+  top: 47%;
+  left: 60%;
+  width: 23%;
+}
+.dew i:nth-child(3) {
+  top: 14%;
+  left: 48%;
+  width: 10%;
+}
+.dew i:nth-child(4) {
+  top: 34%;
+  left: 87%;
+  width: 8%;
+}
+.dew i:nth-child(5) {
+  top: 75%;
+  left: 33%;
+  width: 12%;
+}
+.product-preview {
+  width: min(480px, 94vw);
+  padding: 0;
+  max-height: 90dvh;
+  border: none;
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  box-shadow: 0 25px 100px #00143852;
+  margin: auto;
+}
+.product-preview::backdrop {
+  background: #001431ab;
+  backdrop-filter: blur(5px);
+}
+.product-preview > div {
+  touch-action: pan-y pinch-zoom;
+}
+.product-preview img {
+  width: 100%;
+  height: min(40dvh, 345px);
+  object-fit: cover;
+}
+.product-preview button:not(.cta) {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 44px;
+  width: 44px;
+  background: var(--ice);
+  color: var(--ink);
+}
+.product-preview button.preview-dismiss {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  top: 12px;
+  background: #081942bc;
+  color: white;
+}
+.preview-copy {
+  padding: 21px 24px 16px;
+}
+.preview-copy h2 {
+  font: 640 clamp(1.6rem, 5vw, 2rem)/1.2 var(--display);
+}
+.preview-copy p {
+  color: var(--text);
+  margin: 6px 0 10px;
+}
+.preview-copy strong {
+  font-size: 0.95rem;
+}
+.preview-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+  position: sticky;
+  bottom: 0;
+}
+.preview-tools .cta {
+  margin-left: auto;
+  padding: 10px 16px;
+  min-height: 44px;
+}
+.preview-tools span {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.87rem;
+}
+@media (max-width: 700px) {
+  .product-preview {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 24px 24px 0 0;
+  }
+  .product-preview img {
+    height: min(65vw, 36dvh);
+  }
+  .preview-tools {
+    gap: 6px;
+    padding-inline: 13px;
+    justify-content: center;
+  }
+  .preview-tools .cta {
+    flex: 1;
+    white-space: nowrap;
+    font-size: 0.88rem;
+  }
+  .preview-copy {
+    padding: 18px;
+  }
+  .pasture-air {
+    top: auto;
+    height: clamp(304px, 92vw, 470px);
+  }
+  .pasture-air svg {
+    width: 37%;
+    height: 12%;
+    bottom: 4px;
+  }
+  .dish .cooking {
+    height: clamp(155px, 49vw, 230px);
+  }
+}
+@media (max-width: 360px) {
+  .preview-tools .cta {
+    flex-basis: 100%;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-graphics='full'] .product-card:hover {
+    transform: perspective(940px) rotateX(var(--pitch, 0deg)) rotateY(var(--lean, 0deg)) translateY(-5px);
+    box-shadow: calc(-2 * var(--pull-x, 0px)) 16px 36px #10295e26;
+  }
+  .inspect::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+    background: radial-gradient(ellipse at var(--shine, 50%) 0%, #ffffff52, transparent 55%);
+    pointer-events: none;
+  }
+  .product-card:hover .inspect::after {
+    opacity: 1;
+  }
+  [data-graphics='full'] .cta {
+    translate: var(--pull-x, 0px) var(--pull-y, 0px);
+    transition:
+      translate 0.2s var(--ease),
+      transform 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+}
+@keyframes switch-page {
+  from {
+    opacity: 0.24;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes focus-photo {
+  from {
+    opacity: 0.15;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cooking-closeup {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes reveal-title {
+  from {
+    opacity: 0.1;
+    clip-path: inset(0 0 89% 0);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-15%);
+    transform: none;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scaleX(-1) skewX(-6deg);
+  }
+  to {
+    transform: scaleX(-1) skewX(9deg);
+  }
+}
+@keyframes simmer-light {
+  from {
+    translate: -5% -4%;
+  }
+  to {
+    translate: 6% 2%;
+  }
+}
+@keyframes loader-bob {
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes sheet-up {
+  from {
+    opacity: 0.3;
+    transform: translateY(30px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #main-content {
+    animation: switch-page 0.34s var(--ease);
+  }
+  .product-preview[open] {
+    animation: sheet-up 0.32s var(--ease);
+  }
+  .product-preview img,
+  .zoom-pane:not(.enlarged) img[data-loaded] {
+    animation: focus-photo 0.52s var(--ease);
+  }
+  .zoom-pane:not(.enlarged) img.projected[data-loaded] {
+    animation:
+      focus-photo 0.65s var(--ease),
+      cooking-closeup 6s 0.65s linear both;
+    animation-fill-mode: backwards, none;
+  }
+  .zoom-pane.enlarged img {
+    animation: none;
+  }
+  .family-loader .bird-sprite {
+    animation: loader-bob 0.54s infinite;
+  }
+  .family-loader .bird-sprite:nth-child(2) {
+    animation-delay: 0.17s;
+  }
+  .family-loader .bird-sprite:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .section-heading[data-revealed] :is(h1, h2) {
+    animation: reveal-title 0.72s var(--ease);
+  }
+  [data-graphics='full'] .cooking[data-hot='true'] img {
+    animation: cooking-closeup 6s ease-in-out both;
+  }
+  [data-graphics='full'] .pasture-air svg {
+    animation: drift 1.7s ease-in-out 3 alternate both;
+  }
+  [data-graphics='full'][data-light='night'] .pasture-air::after {
+    animation: simmer-light 5s ease-in-out both;
+  }
+  .inspect:active,
+  .preview-tools button:active,
+  .slide-arrows button:active,
+  .add-product:active {
+    scale: 0.96;
+  }
+  .inspect,
+  .preview-tools button,
+  .slide-arrows button {
+    transition: scale 0.16s;
+  }
+  .tour-media > img {
+    transition:
+      opacity 0.8s,
+      filter 0.9s,
+      transform 0.8s;
+  }
+  .site-header,
+  .hero,
+  .products-section,
+  .gallery-section,
+  .product-card,
+  .site-footer {
+    transition:
+      background-color 1.15s,
+      color 0.5s,
+      box-shadow 0.32s,
+      transform 0.26s var(--ease);
+  }
+}
+[data-graphics='lite'] :is(.pasture-air, .dew, .cooking canvas) {
+  display: none;
+}
+[data-graphics='lite'] .tour-media img.present {
+  animation: none;
+}
+[data-graphics='lite'] .site-header.scrolled::before,
+[data-graphics='lite'] .bottom-nav.is-visible {
+  backdrop-filter: none;
+  background: var(--paper);
+}

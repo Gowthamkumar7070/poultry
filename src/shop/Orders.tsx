@@ -3,21 +3,25 @@ import { Check, Clock, Gift, PackageOpen, RefreshCw, Repeat, ShoppingBasket } fr
 import { Link } from 'react-router-dom';
 import { items, useBasket } from '@/hooks/useBasket';
 import { SEO } from '@/components/ui/SEO';
-import { stages, rupees, slotLabel, type Order, type Stage } from './model';
+import { weighedTotal, type Amounts, stages, rupees, slotLabel, type Order, type Stage } from './model';
 import { useShop } from './useShop';
 
 export function Ticket({
   order,
   update,
   owner = false,
+  weigh,
 }: {
   order: Order;
   update: (id: string, stage: Stage) => Promise<void>;
   owner?: boolean;
+  weigh?: (grams: Amounts) => Promise<void>;
 }) {
   const { t, te } = useShop();
   const basket = useBasket();
   const [pending, setPending] = useState(false);
+  const weighted = items.filter((i) => i.unit === 'kg' && order.quantities[i.id]);
+  const measured = order.grams && weighedTotal(order, order.grams);
   const step = stages.indexOf(order.stage);
   const [cancel, setCancel] = useState(false);
   async function change(stage: Stage) {
@@ -58,6 +62,11 @@ export function Ticket({
               <span>{t(item.name)}</span>
               <b>
                 {n} {t(item.unit + (n > 1 && item.unit !== 'kg' ? 's' : ''))}
+                {order.grams?.[id] && (
+                  <span className="measured">
+                    {t('Weighed', 'తూకం')} · {order.grams[id]} {t('g', 'గ్రా')}
+                  </span>
+                )}
               </b>
             </li>
           );
@@ -75,6 +84,59 @@ export function Ticket({
           ? t('Confirm price with shop', 'దుకాణంలో ధర తెలుసుకోండి')
           : t('Estimated total', 'అంచనా మొత్తం') + ' ' + rupees(order.estimate)}
       </strong>
+      {measured != null && (
+        <strong>
+          {t('Total by actual weight', 'తూకం ప్రకారం మొత్తం')} · {rupees(measured)}
+        </strong>
+      )}
+      {owner && weigh && step >= 1 && step <= 3 && weighted.length > 0 && (
+        <details key={JSON.stringify(order.grams)} className="weigh-form">
+          <summary>
+            {t(
+              order.grams ? 'Edit measured weight' : 'Record measured weight',
+              order.grams ? 'బరువు మార్చండి' : 'బరువు నమోదు చేయండి',
+            )}
+          </summary>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const form = new FormData(e.currentTarget);
+              const grams = Object.fromEntries(weighted.map(({ id }) => [id, Number(form.get(id))]));
+              setPending(true);
+              try {
+                await weigh(grams);
+              } finally {
+                setPending(false);
+              }
+            }}
+          >
+            <p>
+              {t(
+                'Enter the net grams shown on your scale, excluding packaging.',
+                'ప్యాకింగ్ బరువు తీసి తూకంలో కనిపించే గ్రాములు నమోదు చేయండి.',
+              )}
+            </p>
+            {weighted.map(({ id, name }) => (
+              <label key={id}>
+                {t(name)} ({t('g', 'గ్రా')})
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  required
+                  name={id}
+                  min={1}
+                  max={1000000}
+                  step={1}
+                  defaultValue={order.grams?.[id]}
+                />
+              </label>
+            ))}
+            <button className="cta primary" disabled={pending}>
+              {t('Save weight', 'బరువు నమోదు చేయండి')}
+            </button>
+          </form>
+        </details>
+      )}
       <div className="actions">
         {owner && step < 4 && (
           <button className="cta primary" disabled={pending} onClick={() => change(stages[step + 1])}>

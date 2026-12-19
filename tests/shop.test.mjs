@@ -66,21 +66,31 @@ test('IST windows honour opening hours and preparation time', () => {
 test('Owner credentials and per-device histories are enforced', async () => {
   const { store, publish, order, read } = shop();
   await assert.rejects(endpoint(store, first, { action: 'read', owner: true }), { status: 401 });
-  await assert.rejects(endpoint(store, first, { action: 'settings' }), { status: 400 });
+  await assert.rejects(endpoint(store, first, { action: 'settings' }), {
+    status: 400,
+  });
   const result = await order(await publish());
   assert.equal(result.orders.length, 1);
   assert.equal('customer' in result.orders[0], false);
   assert.deepEqual((await read(second)).orders, []);
   await assert.rejects(
-    endpoint(store, second, { action: 'stage', id: result.orders[0].id, stage: 'Cancelled' }),
+    endpoint(store, second, {
+      action: 'stage',
+      id: result.orders[0].id,
+      stage: 'Cancelled',
+    }),
     { status: 409 },
   );
 });
 test('Price changes, invalid increments and stale estimates cannot slip through', async () => {
   const { order, publish } = shop();
   const s = await publish();
-  await assert.rejects(order(s, first, { quantities: { eggs: 0.5 } }), { status: 400 });
-  await assert.rejects(order(s, first, { quantities: { invented: 1 } }), { status: 400 });
+  await assert.rejects(order(s, first, { quantities: { eggs: 0.5 } }), {
+    status: 400,
+  });
+  await assert.rejects(order(s, first, { quantities: { invented: 1 } }), {
+    status: 400,
+  });
   await assert.rejects(order(s, first, { estimate: 100 }), { status: 409 });
   await assert.rejects(order(s, first, { revision: 'stale' }), { status: 409 });
   const quote = await order(s, first, { wholesale: true, estimate: 420 });
@@ -116,4 +126,47 @@ test('Collection earns stamps once and cancelling a claim restores the balance',
   });
   assert.equal(restored.stamps, 2);
   assert(restored.slots.includes(redeemed.orders[0].slot));
+});
+test('Quarter kilo cuts and shop scale weights retain booking prices', async () => {
+  const { store, read, order, publish, stage } = shop();
+  const s = await publish();
+  await assert.rejects(order(s, first, { quantities: { cubes: 0.255 } }), {
+    status: 400,
+  });
+  const placed = await order(s, first, {
+    quantities: { cubes: 0.25, eggs: 1 },
+    estimate: 235,
+  });
+  const id = placed.orders[0].id;
+  const weigh = (grams, owner = true) =>
+    endpoint(store, owner ? store.owner : first, {
+      action: 'weigh',
+      id,
+      owner,
+      grams,
+    });
+  await assert.rejects(weigh({ cubes: 245 }), { status: 409 });
+  await stage(id, 'Confirmed');
+  await assert.rejects(weigh({ cubes: 245 }, false), { status: 400 });
+  for (const grams of [{}, { cubes: 1.2 }, { eggs: 200 }, { cubes: 0 }, { cubes: 250, eggs: 10 }]) {
+    await assert.rejects(weigh(grams), { status: 400 });
+  }
+  await endpoint(store, store.owner, {
+    action: 'settings',
+    owner: true,
+    revision: s.prices.updated,
+    retail: { boneless: 500 },
+    wholesale: {},
+    capacity: 2,
+    reward: '',
+    target: 3,
+  });
+  await weigh({ cubes: 247 });
+  const [ticket] = (await read()).orders;
+  const { weighedTotal } = await server.ssrLoadModule('/src/shop/model.ts');
+  assert.equal(ticket.grams.cubes, 247);
+  assert.equal(ticket.quantities.cubes, 0.25);
+  assert.equal(weighedTotal(ticket, ticket.grams), 234.1);
+  for (const next of ['Preparing', 'Ready', 'Collected']) await stage(id, next);
+  await assert.rejects(weigh({ cubes: 212 }), { status: 409 });
 });

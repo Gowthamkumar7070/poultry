@@ -77,41 +77,36 @@
 }
 .hatch-scene { position: absolute; inset: 0; transform-origin: 50% 90%; }
 .hatch svg { position: absolute; inset: 0; }
-.hatch .chick { position: absolute; width: 90%; top: 9%; left: 5%; }
-.hatch .shell-top { transform: translate(-48%, 23%) rotate(-120deg) scale(.64); }
-.crack-rays { opacity: 0; }
-@keyframes wobble {
-  0%, 28%, 57%, 62%, 100% { transform: rotate(0); }
-  12%, 39%, 54% { transform: rotate(10deg); }
-  20%, 34%, 48% { transform: rotate(-10deg); }
-  73% { transform: translateY(-10%); }
-}
-@keyframes chick-pop {
-  0%, 57% { transform: translateY(46%) scale(.18); opacity: 0; }
-  63% { opacity: 1; }
-  78% { transform: translateY(-14%) scale(1.08); }
-  100% { transform: none; }
-}
+ .hatch-scene img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hatch-scene .hatchling {height:87%;top:1%;clip-path:inset(0 0 22% 0)}
+.hatch .shell-top {clip-path:polygon(0 0,100% 0,100% 55%,80% 55%,73% 59%,66% 54%,59% 64%,51% 54%,45% 57%,38% 52%,31% 65%,20% 59%,0 59%);transform:translate(-47%,20%) rotate(-125deg) scale(.72)}
+.hatch .shell-bottom {clip-path:polygon(0 58%,20% 58%,31% 64%,38% 51%,45% 56%,51% 53%,59% 63%,66% 53%,73% 58%,80% 54%,100% 54%,100% 100%,0 100%)}
+.hairline,.chip {opacity:0}
+.chip {position:absolute;left:47%;top:57%;width:8%;height:8%;background:#ffe3be;clip-path:polygon(5% 0,100% 26%,61% 97%,0 70%);--dx:39px}
+.chip-0 {--dx:-34px}
+.chip-2 {--dx:-22px;top:50%}
+.chip-3 {--dx:28px;top:46%}
+@keyframes fracture {0%,35%{stroke-dashoffset:1;opacity:0}50%,56%{stroke-dashoffset:0;opacity:.85}59%,100%{opacity:0}}
+@keyframes chip-flight {0%,54%{opacity:0}55%{opacity:1}67%{transform:translate(calc(var(--dx)*.53),-23px) rotate(96deg)}84%,100%{transform:translate(var(--dx),25px) rotate(250deg);opacity:0}}
+@keyframes wobble {0%,25%,50%,100% {transform:rotate(0)}14%,40%{transform:rotate(7deg)}19%,46%{transform:rotate(-8deg)}}
+@keyframes chick-pop {0%,53%{transform:translateY(29%);opacity:0}60%{opacity:1}77%{transform:translateY(-6%)}100%{transform:none}}
 @keyframes crack {
-  0%, 58% { transform: none; }
-  73% { transform: translate(-26%, -62%) rotate(-38deg) scale(.84); }
-  92% { transform: translate(-50%, 25%) rotate(-129deg) scale(.64); }
-  100% { transform: translate(-48%, 23%) rotate(-120deg) scale(.64); }
+  0%,55% {transform:none}
+  71% {transform:translate(-22%,-45%) rotate(-40deg)}
+  92% {transform:translate(-49%,21%) rotate(-132deg) scale(.72)}
+  100% {transform:translate(-47%,20%) rotate(-125deg) scale(.72)}
 }
-@keyframes hatch-rays {
-  0%, 58% { opacity: 0; transform: scale(.7); }
-  72% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.6); }
+@media(prefers-reduced-motion:no-preference){
+ .hatch-scene{animation:wobble 2.65s both}
+ .hatch .hatchling {animation:chick-pop 2.65s both}
+ .hatch .shell-top{animation:crack 2.65s both}
+ .hairline{stroke-dasharray:1;animation:fracture 2.65s both}
+ .chip{animation:chip-flight 2.65s both}
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hatch-scene { animation: wobble 2.35s both; }
-  .hatch .chick { animation: chick-pop 2.35s both; }
-  .hatch .shell-top { animation: crack 2.35s both; }
-  .hatch .crack-rays { animation: hatch-rays 2.35s both; }
-}
-@media (max-width: 700px) {
-  .hatch { width: clamp(56px, 13vw, 74px); bottom: 7px; left: 52%; translate: -50% 0; }
-}
+@media(max-width:700px){.hatch{width:clamp(65px,13vw,80px);bottom:3px;left:54%;translate:-50% 0}}
+.feed-grains {position:absolute;inset:0}
+.feed-grains i {position:absolute;width:3px;height:2px;border-radius:50%;background:#ffd06e;box-shadow:1px 1px 1px #653616;animation:scatter 2.3s both}
+@keyframes scatter {0%{transform:translate(-9px,-36px);opacity:0}8%{opacity:1}22%{transform:none}29%{transform:translate(2px,-4px)}37%,70%{transform:none;opacity:1}100%{opacity:0}}
 
 .slide-dots { margin-left: 0; }
 .slide-dots .slide-play {

@@ -13,6 +13,14 @@ Use Node 22 or newer. Run `npm ci`, then `npm run dev`. Open the address Vite pr
 
 Development and local previews use a private temporary directory named `vijetha-shop-<uid>` on the same machine. The operating system can clear it. Local changes stay on that computer. Use synthetic names during testing.
 
+## Custom cuts and weighing
+
+Choose **Custom cuts & weight** on the home or products page. Requested weights move in 250 g increments. Small pieces are boneless cubes and use the boneless rate. Birds and egg trays remain whole units.
+
+After confirming an order, open **Record measured weight** in the owner pickup queue. Enter the net grams from the shop scale for each cut and save. You can correct a reading until the order is collected or cancelled. The site accepts manual readings and has no hardware connection.
+
+**My orders** shows both requested and measured quantities. The measured total uses the prices saved when the order was placed, including any birds and trays. Orders without complete booking prices require a shop quote.
+
 ## Hosted orders
 
 - Run `supabase/shop.sql` once in the intended Supabase project. This creates the private state table. The other legacy rate and media tables are independent.

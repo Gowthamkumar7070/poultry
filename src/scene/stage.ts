@@ -1,3 +1,4 @@
+import { graphicsProfile } from '@/animations/quality';
 import * as T from 'three';
 import { hen } from './hen';
 import { counter } from './counter';
@@ -42,7 +43,8 @@ export function mount(
     antialias: true,
     powerPreference: 'low-power',
   });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  const { compact } = graphicsProfile();
+  renderer.setPixelRatio(Math.min(compact ? 1.25 : 2, devicePixelRatio));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
@@ -52,7 +54,11 @@ export function mount(
   const key = new T.DirectionalLight('#fff4ea', 1.74);
   key.position.set(-4, 6, 5);
   key.castShadow = true;
-  const shadowSize = (canvas.parentElement?.clientWidth ?? canvas.clientWidth) < 480 ? 1024 : 1536;
+  const shadowSize = compact
+    ? 512
+    : (canvas.parentElement?.clientWidth ?? canvas.clientWidth) < 480
+      ? 1024
+      : 1536;
   key.shadow.mapSize.set(shadowSize, shadowSize);
   key.shadow.camera.left = -3;
   key.shadow.camera.right = 3;

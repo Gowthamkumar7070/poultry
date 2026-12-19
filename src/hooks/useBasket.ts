@@ -1,4 +1,4 @@
-import type { Order } from '@/shop/model';
+import { weightStep, type Order } from '@/shop/model';
 import { createContext, useContext } from 'react';
 import { products } from '@/data/products';
 import { cuts } from '@/data/cuts';
@@ -12,7 +12,7 @@ export const items = products.flatMap(({ id, name, image }) => {
   return id !== 'boneless'
     ? [base]
     : [
-        base,
+        { ...base, image: '/images/cuts.webp' },
         ...[...cuts, { id: 'biryani' }].map((cut) => ({
           ...base,
           id: cut.id,
@@ -37,7 +37,7 @@ export function savedQuantities(): Quantities {
       Number.isFinite(value) &&
       value > 0 &&
       value <= 1000 &&
-      Number.isInteger(value * (unit === 'kg' ? 2 : 1))
+      Number.isInteger(value * (unit === 'kg' ? 1 / weightStep : 1))
     ) {
       result[id] = value;
     }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { graphicsProfile } from '@/animations/quality';
 import { ShopContext, query } from './useShop';
 import type { Snapshot } from './model';
 import { translations } from './te';
@@ -30,14 +31,17 @@ function device() {
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [te, setTe] = useState(() => stored('language') === 'te');
   const [theme, setTheme] = useState(() => stored('lighting') || 'auto');
-  function evening() {
+  function daylight() {
     const hour = new Date(Date.now() + 19800000).getUTCHours();
-    return hour >= 18 || hour < 6;
+    if (hour < 6 || hour >= 18) return 'night';
+    if (hour < 8) return 'sunrise';
+    if (hour >= 16) return 'golden';
+    return 'day';
   }
-  const [late, setLate] = useState(evening);
-  const dark = theme === 'auto' ? late : theme === 'dark';
+  const [phase, setPhase] = useState(daylight);
+  const dark = theme === 'auto' ? phase === 'night' : theme === 'dark';
   useEffect(() => {
-    const update = () => setLate(evening());
+    const update = () => setPhase(daylight());
     const timer = setInterval(update, 60000);
     document.addEventListener('visibilitychange', update);
     return () => {
@@ -75,12 +79,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     };
   }, [refresh]);
   useLayoutEffect(() => {
+    document.documentElement.dataset.light = theme === 'auto' ? phase : dark ? 'night' : 'day';
+    document.documentElement.dataset.graphics = graphicsProfile().compact ? 'lite' : 'full';
     document.documentElement.lang = te ? 'te' : 'en';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#081737' : '#092664');
     save('language', te ? 'te' : 'en');
     save('lighting', theme);
-  }, [te, dark, theme]);
+  }, [te, dark, theme, phase]);
   const t = useCallback((en: string, local?: string) => (te ? local || translations[en] || en : en), [te]);
   return (
     <ShopContext.Provider

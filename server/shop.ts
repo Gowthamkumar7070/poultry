@@ -8,6 +8,7 @@ import {
   productIds,
   total,
   unitOf,
+  weightStep,
 } from '../src/shop/model';
 import type { Amounts, Settings, Order, Snapshot } from '../src/shop/model';
 
@@ -34,7 +35,7 @@ function validateAmounts(data: unknown, prices = false) {
   const result: Amounts = {};
   for (const [id, n] of Object.entries(data)) {
     const valid = productIds.some((key) => key === (prices ? id : baseId(id)));
-    const scale = prices ? 100 : unitOf(id) === 'kg' ? 2 : 1;
+    const scale = prices ? 100 : unitOf(id) === 'kg' ? 1 / weightStep : 1;
     if (
       !valid ||
       typeof n !== 'number' ||
@@ -117,6 +118,14 @@ export async function endpoint(
       slot,
       note,
       quantities,
+      ratesAtOrder:
+        estimate === null
+          ? undefined
+          : Object.fromEntries(
+              Object.keys(quantities)
+                .map(baseId)
+                .map((id) => [id, rates[id]]),
+            ),
       wholesale,
       estimate,
       created: new Date().toISOString(),
@@ -125,6 +134,28 @@ export async function endpoint(
       cost: redeem ? state.target : 0,
       reward: redeem ? state.reward : '',
     });
+  } else if (action === 'weigh' && owner) {
+    const order = orders.find((o) => o.id === body.id);
+    if (!order || !['Confirmed', 'Preparing', 'Ready'].includes(order.stage))
+      throw new ShopError('Refresh the order', 409);
+    const grams = body.grams;
+    const ids = Object.keys(order.quantities).filter((id) => unitOf(id) === 'kg');
+    if (
+      !ids.length ||
+      !grams ||
+      typeof grams !== 'object' ||
+      Array.isArray(grams) ||
+      Object.keys(grams).length !== ids.length
+    )
+      throw new ShopError('Invalid amount');
+    const measured: Amounts = {};
+    for (const id of ids) {
+      const g = (grams as Record<string, unknown>)[id];
+      if (typeof g !== 'number' || !Number.isInteger(g) || g < 1 || g > 1000000)
+        throw new ShopError('Invalid amount');
+      measured[id] = g;
+    }
+    order.grams = measured;
   } else if (action === 'stage') {
     const order = orders.find((o) => o.id === body.id && (owner || o.customer === customer));
     if (!order || ['Collected', 'Cancelled'].includes(order.stage))

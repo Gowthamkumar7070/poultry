@@ -4,7 +4,7 @@ export const businessInfo: BusinessInfo = {
   name: import.meta.env.VITE_BUSINESS_NAME || 'Vijetha Poultry Center',
   phone: import.meta.env.VITE_BUSINESS_PHONE || '+91 80967 39826',
   whatsapp: import.meta.env.VITE_BUSINESS_WHATSAPP || '918096739826',
-  address: import.meta.env.VITE_BUSINESS_ADDRESS || '',
+  address: import.meta.env.VITE_BUSINESS_ADDRESS || '33-6-49, Beside Gokul Theatre, Nerella Koneru, Allipuram, Visakhapatnam, Andhra Pradesh 530004',
   hours: 'Open daily · 6:00 AM – 9:30 PM',
   email: 'hello@premium-poultry.com',
   mapEmbedUrl:

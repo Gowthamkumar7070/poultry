@@ -1,9 +1,11 @@
+import { ProductPreview } from '@/components/ui/ProductPreview';
 import { Viewer } from '@/scene/Viewer';
+import { CutScale } from '@/shop/CutScale';
 import { Calculator } from '@/shop/Calculator';
 import { currentPrices, rupees, unitOf } from '@/shop/model';
 import { useShop } from '@/shop/useShop';
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Maximize2, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { imageUrl } from '@/utils/imageUrl';
 import { SectionHeader } from '@/components/ui/SectionHeader';
@@ -25,6 +27,7 @@ function category(id: string) {
 export function ProductsSection({ featured = false }: { featured?: boolean }) {
   const { t, data, online } = useShop();
   const basket = useBasket();
+  const [preview, setPreview] = useState<number | null>(null);
   const [filter, setFilter] = useState('All');
   const selection = products.filter(({ id }) =>
     featured ? featuredIds.includes(id) : filter === 'All' || category(id) === filter,
@@ -57,6 +60,7 @@ export function ProductsSection({ featured = false }: { featured?: boolean }) {
             </Link>
           )}
         </div>
+        <CutScale />
         <Calculator />
         {!featured && (
           <div className="filters" role="group" aria-label={t('Filter products', 'ఉత్పత్తులు ఎంచుకోండి')}>
@@ -68,7 +72,7 @@ export function ProductsSection({ featured = false }: { featured?: boolean }) {
           </div>
         )}
         <Reveal className="product-grid" key={filter}>
-          {selection.map((product) => (
+          {selection.map((product, index) => (
             <article key={product.id} id={featured ? undefined : product.id} className="product-card">
               <div className="product-photo">
                 <Viewer
@@ -76,7 +80,25 @@ export function ProductsSection({ featured = false }: { featured?: boolean }) {
                   model={product.id === 'live-chicken' ? 'hen' : product.id}
                   label={t('View ' + product.name + ' in 3D', t(product.name) + ' 3D')}
                 />
-                <img src={imageUrl(product.image)} alt={t(product.name)} loading="lazy" decoding="async" />
+                <button
+                  className="inspect"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={t('View details for ' + product.name, t(product.name) + ' వివరాలు')}
+                  onClick={() => setPreview(index)}
+                >
+                  <img src={imageUrl(product.image)} alt={t(product.name)} loading="lazy" decoding="async" />
+                  <Maximize2 size={28} aria-hidden="true" />
+                  {category(product.id) === 'Cuts' && (
+                    <span className="dew" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  )}
+                </button>
               </div>
               <div className="product-body">
                 <h3>{t(product.name)}</h3>
@@ -111,6 +133,9 @@ export function ProductsSection({ featured = false }: { featured?: boolean }) {
             </article>
           ))}
         </Reveal>
+        {preview !== null && (
+          <ProductPreview list={selection} start={preview} close={() => setPreview(null)} />
+        )}
         {(featured || filter === 'All' || filter === 'Cuts') && <CutGuide />}
       </div>
     </section>

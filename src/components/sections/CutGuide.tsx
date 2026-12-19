@@ -15,11 +15,11 @@ export function CutGuide() {
   const [cut, setCut] = useState<(typeof cuts)[number]>(cuts[0]);
 
   return (
-    <>
+    <section id="cut-guide" aria-labelledby="cut-title">
       <Reveal className="cut-guide">
         <div className="cut-copy">
           <p className="eyebrow">{t('Boneless Chicken')}</p>
-          <h2 id="cut-guide">
+          <h2 id="cut-title">
             {t('Choose your', 'మీకు నచ్చిన')} <em>{t('cut', 'ముక్కలు')}</em>
           </h2>
           <div className="cut-options" role="group" aria-label={t('Cut style', 'ముక్కల రకం')}>
@@ -60,6 +60,6 @@ export function CutGuide() {
         </div>
       </Reveal>
       <Recipe cut={cut.id} />
-    </>
+    </section>
   );
 }

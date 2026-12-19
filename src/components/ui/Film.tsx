@@ -3,6 +3,7 @@ import { useInView, useReducedMotion } from 'framer-motion';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { useShop } from '@/shop/useShop';
 import type { cuts } from '@/data/cuts';
+import { graphicsProfile } from '@/animations/quality';
 import { imageUrl } from '@/utils/imageUrl';
 
 export function Film({
@@ -21,16 +22,19 @@ export function Film({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const farm = name === 'hens';
-  const file = farm ? 'hens-hd' : window.matchMedia('(max-width: 700px)').matches ? 'mobile/' + name : name;
+  const { compact, metered } = graphicsProfile();
+  const mobile = compact || window.matchMedia('(max-width: 700px)').matches;
+  const file = (mobile ? 'mobile/' : '') + (farm ? 'hens-hd' : name);
   const kind = farm ? 'hens' : 'prep';
   const poster = farm ? undefined : imageUrl('/images/cut-' + name + '.webp');
-  const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  const run = manual ?? (!reduced && !saving);
+
+  const run = manual ?? (!reduced && !metered);
   useEffect(() => {
     const el = video.current!;
     if (!active || !visible || !run || failed) return;
     let cancelled = false;
-    if (!el.src) el.src = import.meta.env.BASE_URL + 'films/' + file + '.mp4';
+    const src = import.meta.env.BASE_URL + 'films/' + file + '.mp4';
+    if (!el.src) el.src = src;
     void el.play().catch(() => {
       if (!cancelled) setManual(false);
     });
@@ -58,6 +62,14 @@ export function Film({
         className={'film ' + kind + (ready && active && !failed ? ' showing' : '')}
         poster={poster}
         onPlaying={() => setReady(true)}
+        onTimeUpdate={
+          farm
+            ? (e) => {
+                const el = e.currentTarget;
+                if (!el.paused && el.duration - el.currentTime < 0.65) setReady(false);
+              }
+            : undefined
+        }
         onError={() => setFailed(true)}
         onEnded={() => {
           setEnded(true);

@@ -4,6 +4,7 @@ import { useInView, useReducedMotion, useScroll, useMotionValueEvent } from 'fra
 import { useShop } from '@/shop/useShop';
 import { useSwipe } from '@/hooks/useSwipe';
 import { imageUrl } from '@/utils/imageUrl';
+import { graphicsProfile } from '@/animations/quality';
 import { Viewer } from './Viewer';
 
 const scenes = [
@@ -16,6 +17,7 @@ export function FarmTour() {
   const { t, dark } = useShop();
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [override, setOverride] = useState<boolean | null>(null);
   const dusk = override ?? dark;
   const track = useRef<HTMLDivElement>(null);
@@ -23,15 +25,40 @@ export function FarmTour() {
     target: track,
     offset: ['start 0.18', 'end 0.86'],
   });
+  const clip = useRef<HTMLVideoElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const visible = useInView(root, { amount: 0.25 });
   const reduce = useReducedMotion();
+  useEffect(() => {
+    const media = clip.current!;
+    const { compact, metered } = graphicsProfile();
+    if (current !== 2) {
+      if (media.src) media.currentTime = 0;
+      media.classList.remove('active');
+      return;
+    }
+    if (!visible || paused || (!playing && (reduce || metered))) return;
+    if (!media.src)
+      media.src =
+        import.meta.env.BASE_URL +
+        'films/' +
+        (compact || window.innerWidth <= 700 ? 'mobile/' : '') +
+        'strips.mp4';
+    if (media.ended) media.currentTime = 0;
+    void media.play().catch(() => media.classList.remove('active'));
+    return () => {
+      media.pause();
+    };
+  }, [current, visible, reduce, playing, paused]);
   function move(by: number) {
+    setPaused(false);
     setPlaying(false);
     setCurrent((i) => (i + by + scenes.length) % scenes.length);
   }
   const swipe = useSwipe(move);
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    if (!reduce && !playing && root.current)
+      root.current.style.setProperty('--tour-progress', String(Math.max(0, Math.min(1, progress))));
     if (!reduce && !playing && window.innerHeight >= 680 && progress >= 0 && progress <= 1) {
       setCurrent(Math.min(3, Math.floor(progress * 4)));
     }
@@ -47,7 +74,7 @@ export function FarmTour() {
   return (
     <div ref={track} className="story-track">
       <div className="journey" id="journey" ref={root} data-dusk={dusk}>
-        <div className="tour-media" {...swipe}>
+        <div className="tour-media" data-paused={paused} {...swipe}>
           {scenes.map(([file], i) => (
             <img
               src={imageUrl('/images/' + file + '.webp')}
@@ -55,9 +82,20 @@ export function FarmTour() {
               key={file}
               loading="lazy"
               className={current === i ? 'present' : ''}
-              data-motion={visible && (playing || (!reduce && current === 0))}
+              data-motion={visible && (playing || !reduce)}
             />
           ))}
+          <video
+            className="tour-clip"
+            ref={clip}
+            muted
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            onPlaying={(e) => {
+              if (current === 2) e.currentTarget.classList.add('active');
+            }}
+          />
           <div className="scenic-light" />
           <div className="tour-controls">
             <button onClick={() => setOverride(!dusk)}>
@@ -77,6 +115,7 @@ export function FarmTour() {
             aria-label={playing ? t('Pause tour', 'ఆపండి') : t('Play farm tour', 'ఫారం చూడండి')}
             onClick={() => {
               if (!playing && current === 3) setCurrent(0);
+              setPaused(playing);
               setPlaying(!playing);
             }}
           >
@@ -90,6 +129,7 @@ export function FarmTour() {
               aria-label={t(name)}
               onClick={() => {
                 setCurrent(i);
+                setPaused(false);
                 setPlaying(false);
               }}
             >

@@ -36,39 +36,46 @@ export function HenParade() {
     let stopped = false;
     const small = window.matchMedia('(max-width: 700px)').matches;
     const distance = small ? 38 : 138;
-    const duration = small ? 980 : 2790;
+    const duration = small ? 1220 : 2850;
 
     group.style.visibility = 'hidden';
     Promise.all(birds.map((img) => img.decode()))
       .then(() => {
         if (stopped) return;
         group.style.visibility = '';
-        animations.push(
-          group.animate(
-            [
-              { transform: `translateX(-${distance}%)`, opacity: 0 },
-              { opacity: 1, offset: 0.1 },
-              { transform: 'translateX(0)', opacity: 1 },
-            ],
-            { duration, fill: 'both' },
-          ),
-        );
-
         birds.forEach((img, i) => {
           const adult = i === 2;
           const walk = adult ? henStep : chickStep;
           const feed = adult ? henFeed : chickFeed;
-          const steps = adult ? (small ? 2 : 6) : small ? 3 : 10;
+          const steps = run ? (adult ? 1 : 2) : adult ? (small ? 2 : 6) : small ? 4 : 11;
+          const delay = [290, 130, 0][i];
+          const travel = run ? 720 + i * 60 : duration + [150, 80, 0][i];
+          const stride = (group.clientWidth * distance) / 100;
+          const bird = img.parentElement!;
+          // Offset each bird's arrival and match the slowing gait to its final step.
+          const timing = { duration: travel, delay, easing: 'cubic-bezier(.3,.34,.73,1)' };
+          animations.push(
+            bird.animate(
+              [
+                ...(run
+                  ? [{ transform: 'translateX(0)' }, { transform: 'translateX(-15%)', offset: 0.2 }]
+                  : [{ transform: 'translateX(-' + stride + 'px)', opacity: 0 }]),
+                ...(run ? [] : [{ opacity: 1, offset: 0.12 }]),
+                { transform: 'translateX(0)', opacity: 1 },
+              ],
+              { ...timing, fill: 'backwards' },
+            ),
+          );
           const cycle = Array.from(
             { length: steps * walk.length },
             (_, frame) => walk[(frame + i) % walk.length],
           );
           const frames = (poses: number[]) =>
             poses.map((index) => ({ transform: pose(index), easing: 'steps(1, end)' }));
-          animations.push(img.animate(frames([...cycle, feed[0]]), { duration }));
+          animations.push(img.animate(frames([...cycle, feed[0]]), timing));
           animations.push(
             img.animate(frames(feed), {
-              delay: duration + [360, 115, 20][i],
+              delay: travel + delay + [220, 120, 60][i],
               duration: [1500, 1800, 1650][i],
             }),
           );
@@ -89,15 +96,39 @@ export function HenParade() {
       className="hen-parade"
       type="button"
       disabled={Boolean(reduced)}
-      aria-label={t('Replay the hen and two chicks', 'కోడి, రెండు పిల్లలను మళ్లీ చూడండి')}
+      aria-label={t('Feed the hen and two chicks', 'కోడికి, పిల్లలకు మేత వేయండి')}
       onClick={() => setRun(run + 1)}
     >
       <span className="flock" ref={flock} aria-hidden="true">
-        <Bird chick rest={21} />
-        <Bird chick rest={20} />
-        <Bird rest={13} />
+        <Family />
+        {run > 0 && (
+          <span className="feed-grains" key={run}>
+            {[20, 44, 94].flatMap((x, i) =>
+              Array.from({ length: 5 }, (_, j) => (
+                <i
+                  key={i + '-' + j}
+                  style={{
+                    left: x + j * 1.35 - 3 + '%',
+                    bottom: 4 + ((j * 3) % 5) + '%',
+                    animationDelay: j * 48 + 'ms',
+                  }}
+                />
+              )),
+            )}
+          </span>
+        )}
       </span>
     </button>
+  );
+}
+
+export function Family() {
+  return (
+    <>
+      <Bird chick rest={21} />
+      <Bird chick rest={20} />
+      <Bird rest={13} />
+    </>
   );
 }
 
@@ -105,6 +136,7 @@ export function HatchingEgg() {
   const { t } = useShop();
   const reduced = useReducedMotion();
   const [run, setRun] = useState(0);
+  const shell = imageUrl('/images/shell.webp');
   return (
     <button
       type="button"
@@ -114,46 +146,21 @@ export function HatchingEgg() {
       onClick={() => setRun(run + 1)}
     >
       <span key={run} className="hatch-scene" aria-hidden="true">
-        <Bird chick rest={21} />
-        <svg
-          className="shell-bottom"
-          viewBox="0 0 100 100"
-          fill="url(#egg-porcelain)"
-          stroke="#f8e2be"
-          strokeWidth="1.3"
-          strokeLinejoin="round"
-        >
-          <defs>
-            <radialGradient id="egg-porcelain" gradientUnits="userSpaceOnUse" cx="60" cy="30" r="67">
-              <stop stopColor="#fffdf9" />
-              <stop offset=".55" stopColor="#ffeacf" />
-              <stop offset=".88" stopColor="#dbb48d" />
-              <stop offset="1" stopColor="#ac7757" />
-            </radialGradient>
-          </defs>
-          <path d="M18 60L33 70L45 54L59 67L73 55L84 62C83 108 15 108 18 60Z" />
-          <path d="M24 70Q38 98 76 75C67 96 32 99 24 70" stroke="none" fill="#a97452" opacity=".18" />
+        <img className="hatchling" alt="" src={imageUrl('/images/hatchling.webp')} />
+        <img className="shell-bottom" alt="" src={shell} />
+        <img className="shell-top" alt="" src={shell} />
+        <svg className="hairline" viewBox="0 0 100 100">
+          <path
+            pathLength={1}
+            d="M20 59L31 65 38 52 45 57 51 54 59 64 66 54 73 59 80 55M45 57L47 46 42 42 46 36"
+            fill="none"
+            stroke="#795039"
+            strokeWidth="1.2"
+          />
         </svg>
-        <svg
-          className="shell-top"
-          viewBox="0 0 100 100"
-          fill="url(#egg-porcelain)"
-          stroke="#ffedcd"
-          strokeWidth="1.3"
-          strokeLinejoin="round"
-        >
-          <path d="M18 60C16 24 42 6 50 6C64 6 85 33 84 62L73 55L59 67L45 54L33 70Z" />
-          <path stroke="#ffffff" opacity=".75" strokeWidth="5" strokeLinecap="round" d="M40 23Q33 28 30 38" />
-        </svg>
-        <svg
-          className="crack-rays"
-          viewBox="0 0 100 100"
-          stroke="white"
-          strokeWidth="4"
-          strokeLinecap="round"
-        >
-          <path d="M20 36L5 29M28 23L17 9M80 35L95 25M73 22L80 7" />
-        </svg>
+        {[-1, 1, -1, 1].map((_, i) => (
+          <i key={i} className={'chip chip-' + i} />
+        ))}
       </span>
     </button>
   );

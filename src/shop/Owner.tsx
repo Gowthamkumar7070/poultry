@@ -3,7 +3,7 @@ import { useState, useEffect, type FormEvent } from 'react';
 import { Settings2, LockKeyhole } from 'lucide-react';
 import { products } from '@/data/products';
 import { query, useShop } from './useShop';
-import { unitOf, type Snapshot, type Stage } from './model';
+import { unitOf, type Amounts, type Snapshot, type Stage } from './model';
 import { Ticket } from './Orders';
 
 export function Owner() {
@@ -36,6 +36,7 @@ export function Owner() {
       const next = await query(key, { ...payload, owner: true });
       setSecret(key);
       setSnapshot(next);
+      if (payload.action === 'weigh') setNotice(t('Weight saved', 'బరువు నమోదు చేశాం'));
       if (payload.action === 'settings')
         setNotice(t('Prices and settings published', 'ధరలు, వివరాలు ప్రచురించాం'));
     } catch (e) {
@@ -174,7 +175,13 @@ export function Owner() {
           <h2>{t('Pickup queue', 'పికప్ ఆర్డర్లు')}</h2>
           {!snapshot.orders.length && <p>{t('No orders yet', 'ఇంకా ఆర్డర్లు లేవు')}</p>}
           {snapshot.orders.map((order) => (
-            <Ticket key={order.id} order={order} owner update={update} />
+            <Ticket
+              key={order.id}
+              order={order}
+              owner
+              update={update}
+              weigh={(grams: Amounts) => submit({ action: 'weigh', id: order.id, grams })}
+            />
           ))}
         </>
       )}

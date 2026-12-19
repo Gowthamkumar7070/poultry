@@ -23,14 +23,14 @@ export function ImageLightbox({
   const [zoom, setZoom] = useState(1);
   const [original, setOriginal] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const isOpen = Boolean(image);
   useEffect(() => {
-    if (!playing || !image || !onStep) return;
+    if (!playing || !isOpen || !onStep) return;
     const timer = setInterval(() => {
       if (!document.hidden) onStep(1);
     }, 5000);
     return () => clearInterval(timer);
-  }, [playing, image, onStep]);
-  const isOpen = Boolean(image);
+  }, [playing, isOpen, onStep]);
 
   function step(direction: number) {
     setPlaying(false);
@@ -171,7 +171,9 @@ export function ImageLightbox({
             >
               <div style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}>
                 <img
-                  key={image.id}
+                  key={image.id + String(original)}
+                  className={playing ? 'projected' : undefined}
+                  onLoad={(e) => (e.currentTarget.dataset.loaded = 'true')}
                   src={imageUrl(original && image.original ? image.original : image.fullSize || image.src)}
                   data-category={image.category}
                   alt={image.title}

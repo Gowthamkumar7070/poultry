@@ -72,12 +72,12 @@ export function ContactSection() {
                 <strong>WhatsApp</strong>
                 <span>{t('Message the shop', 'సందేశం పంపండి')}</span>
               </a>
-              <a className="contact-card" href={googleMapsLocation} target="_blank" rel="noreferrer">
+              <a className="contact-card store-location" href={googleMapsLocation} target="_blank" rel="noreferrer">
                 <span className="icon-tile tone-1">
                   <MapPin size={20} />
                 </span>
                 <strong>{t('Store Location', 'దుకాణం చిరునామా')}</strong>
-                <span>{businessInfo.address || t('Get directions on Google Maps')}</span>
+                <span>{t(businessInfo.address)}</span>
               </a>
               <div className="contact-card">
                 <span className="icon-tile tone-3">

@@ -1,15 +1,28 @@
-import { imageUrl } from '@/utils/imageUrl';
 import { useEffect, useState } from 'react';
+import { Family } from '@/components/ui/HenParade';
+import { useShop } from '@/shop/useShop';
 
 export function PoultryLoader() {
-  const [loading, setLoading] = useState(document.readyState !== 'complete');
+  const [loading, setLoading] = useState(false);
+  const { t } = useShop();
   useEffect(() => {
-    const finish = () => setLoading(false);
-    if (document.readyState === 'complete') finish();
-    else window.addEventListener('load', finish, { once: true });
-    return () => window.removeEventListener('load', finish);
+    if (document.readyState === 'complete') return;
+    const timer = setTimeout(() => setLoading(true), 480);
+    const finish = () => {
+      clearTimeout(timer);
+      setLoading(false);
+    };
+    window.addEventListener('load', finish, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', finish);
+    };
   }, []);
-  return loading ? <div role="status" aria-label="Loading shop" className="pointer-events-none fixed bottom-24 left-4 z-50 rounded-full bg-[#123da5] p-2">
-    <img src={imageUrl('/images/walking-hen.svg')} alt="" width="36" height="36" className="animate-walk"/>
-  </div> : null;
+  return loading ? (
+    <div className="family-loader" role="status" aria-label={t('Loading shop', 'దుకాణం తెరుచుకుంటోంది')}>
+      <span className="flock" aria-hidden="true">
+        <Family />
+      </span>
+    </div>
+  ) : null;
 }

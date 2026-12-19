@@ -1,4 +1,6 @@
 export const translations: Record<string, string> = {
+  '33-6-49, Beside Gokul Theatre, Nerella Koneru, Allipuram, Visakhapatnam, Andhra Pradesh 530004':
+    '33-6-49, గోకుల్ థియేటర్ పక్కన, నెరెళ్ల కోనేరు, అల్లిపురం, విశాఖపట్నం, ఆంధ్రప్రదేశ్ 530004',
   Home: 'హోమ్',
   Products: 'ఉత్పత్తులు',
   'Poultry Farm': 'కోళ్ల ఫారం',

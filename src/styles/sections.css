@@ -296,7 +296,7 @@ a.contact-card:hover { border-color: var(--accent); transform: translateY(-3px);
   color: white;
   background: radial-gradient(ellipse at top right, #255dcc, transparent 60%), linear-gradient(110deg,#061d60,#0c3ea9);
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
 }
 .cut-guide::before {
   content: '';

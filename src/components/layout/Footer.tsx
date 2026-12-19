@@ -75,7 +75,7 @@ export function Footer() {
                 <Phone size={15} /> {businessInfo.phone}
               </a>
               <a href={googleMapsLocation} target="_blank" rel="noreferrer">
-                <MapPin size={15} /> {businessInfo.address || t('Get directions on Google Maps')}
+                <MapPin size={15} /> {t(businessInfo.address)}
               </a>
               <p>
                 <Clock size={15} /> {t(businessInfo.hours)}

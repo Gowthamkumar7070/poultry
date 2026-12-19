@@ -261,7 +261,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 71% 28%, #ffa4503f, transparent 42%), linear-gradient(#001c6d4d, transparent);
+    radial-gradient(ellipse at 71% 28%, #769aff30, transparent 42%), linear-gradient(#001c6d4d, transparent);
   opacity: 0;
   transition: opacity 1s;
 }

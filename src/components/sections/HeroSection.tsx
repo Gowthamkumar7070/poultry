@@ -95,6 +95,7 @@ export function HeroSection() {
             >
               <source media="(max-width: 700px)" srcSet={imageUrl(`/images/${photo}-mobile.webp`)} />
               <img
+                decoding="async"
                 src={imageUrl(`/images/${photo}.webp`)}
                 srcSet={`${imageUrl(`/images/${photo}-medium.webp`)} 1216w, ${imageUrl(`/images/${photo}.webp`)} ${width}w`}
                 sizes="100vw"
@@ -104,6 +105,23 @@ export function HeroSection() {
             </picture>
           ))}
         </div>
+        {current === 0 && (
+          <div className="pasture-air" aria-hidden="true">
+            <svg viewBox="0 0 280 84" preserveAspectRatio="none">
+              {Array.from({ length: 36 }, (_, i) => {
+                const x = (i * 37) % 280,
+                  h = 8 + ((i * 43) % 65) * (1 - x / 335);
+                return (
+                  <path
+                    key={i}
+                    fill={['#648556', '#89a477', '#405c38', '#729064'][i % 4]}
+                    d={`M${x} 86 q-2 -${h * 0.66} ${i % 2 ? -15 : 12} -${h} Q${x + 5} ${84 - h * 0.5} ${x + 4} 86`}
+                  />
+                );
+              })}
+            </svg>
+          </div>
+        )}
         <Film name="hens" active={current === 0} />
         <div className="shell hero-layout">
           <div className="hero-copy">

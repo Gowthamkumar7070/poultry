@@ -3,7 +3,7 @@ import { Calculator as Calculate, ChevronDown, ShoppingBasket } from 'lucide-rea
 import { items, useBasket } from '@/hooks/useBasket';
 import { imageUrl } from '@/utils/imageUrl';
 import { useShop } from './useShop';
-import { baseId, currentPrices, rupees } from './model';
+import { weightStep, baseId, currentPrices, rupees } from './model';
 import { todayRates } from '@/data/rates';
 
 const sample: Record<string, number> = {
@@ -28,7 +28,7 @@ export function Calculator() {
   const valid =
     Number(amount) > 0 &&
     Number(amount) <= 1000 &&
-    Number.isInteger(Number(amount) * (unit === 'kg' ? 2 : 1));
+    Number.isInteger(Number(amount) * (unit === 'kg' ? 1 / weightStep : 1));
   return (
     <details className="calculator" id="calculator">
       <summary>
@@ -81,14 +81,15 @@ export function Calculator() {
               type="number"
               inputMode="decimal"
               value={amount}
-              step={unit === 'kg' ? 0.5 : 1}
-              min={unit === 'kg' ? 0.5 : 1}
+              step={unit === 'kg' ? weightStep : 1}
+              min={unit === 'kg' ? weightStep : 1}
               max="1000"
               onChange={(e) => setAmount(e.target.value)}
             />
           </label>
           <label>
-            {published ? t('Shop price', 'ధర') : t('Your rate', 'మీ ధర')} (₹/{t(unit)})
+            {published ? t('Shop price', 'ధర') : t('Your rate', 'మీ ధర')} (₹/
+            {t(unit)})
             <input
               type="number"
               inputMode="decimal"

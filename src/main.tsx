@@ -14,6 +14,8 @@ import '@/styles/basket.css';
 import '@/styles/shop.css';
 import '@/styles/scene.css';
 import '@/styles/films.css';
+import '@/styles/experience.css';
+import '@/styles/scale.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

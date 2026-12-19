@@ -7,7 +7,7 @@ import { imageUrl } from '@/utils/imageUrl';
 import { loadJson, saveJson } from '@/utils/storage';
 import { businessInfo, whatsappLink } from '@/data/business';
 import { useShop } from '@/shop/useShop';
-import { baseId, currentPrices, rupees, slotLabel, total, type Order } from '@/shop/model';
+import { weightStep, baseId, currentPrices, rupees, slotLabel, total, type Order } from '@/shop/model';
 import { flyProduct } from '@/animations/basket';
 
 export function BasketProvider({ children }: { children: ReactNode }) {
@@ -230,7 +230,7 @@ export function BasketProvider({ children }: { children: ReactNode }) {
                     </div>
                     <ul aria-label={t('Items for enquiry', 'ఉత్పత్తులు')}>
                       {entries.map(({ id, name, unit, image }) => {
-                        const step = unit === 'kg' ? 0.5 : 1;
+                        const step = unit === 'kg' ? weightStep : 1;
                         const price = rates[baseId(id)];
                         return (
                           <li key={id}>
